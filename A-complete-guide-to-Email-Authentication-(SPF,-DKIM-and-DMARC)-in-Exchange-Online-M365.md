@@ -14,6 +14,10 @@ SPF, DKIM, and DMARC are email authentication methods used to help prevent email
 
 Together, SPF, DKIM, and DMARC help protect against email fraud and ensure that emails are legitimate and secure.
 
+
+***
+
+
 # How to setup SPF in Exchange Online
 
 Before adding an SPF record, identify which mail servers are authorized to send emails for your domain. For Exchange Online, you generally need to include Microsoft’s SPF record. If you are in an Exchange hybrid deployment and have LOB on-premises applications, you will also need to add the public/egress IP of your organization to the SPF record. In addition, if you use bulk email services like SendGrid, then you'll need to add SendGrid IPs as well. 
@@ -29,11 +33,11 @@ _v=spf1 include:spf.protection.outlook.com include:otheremailservice.com -all_
 
 Here’s what each part means:
 
-**v=spf1 — ** This specifies the SPF version.
+**v=spf1** — This specifies the SPF version.
 
-**include:spf.protection.outlook.com — ** This tells receiving servers to check Microsoft’s SPF record to see if the email is coming from an authorized source.
+**include:spf.protection.outlook.com** — This tells receiving servers to check Microsoft’s SPF record to see if the email is coming from an authorized source.
 
-**ip4:203.0.113.45: ** This authorizes the IP address 203.0.113.45 to send emails on behalf of your domain. The ip4: prefix indicates it's an IPv4 address. If you have an IPv6 address, you would use ip6: instead.
+**ip4:203.0.113.45:** This authorizes the IP address 203.0.113.45 to send emails on behalf of your domain. The ip4: prefix indicates it's an IPv4 address. If you have an IPv6 address, you would use ip6: instead.
 
 **-all —** This specifies that any server not listed in the SPF record should be treated as unauthorized.
 
@@ -48,6 +52,9 @@ Example:
 
 Check if SPF is properly published:
 ![image](https://github.com/user-attachments/assets/14e63934-d9ad-4d4c-912c-02fdd6978457)
+
+
+***
 
 
 # How to setup DKIM in Exchange Online
@@ -74,23 +81,26 @@ Once the CNAME records are propagated, go back to the Defender portal and enable
 
 ![image](https://github.com/user-attachments/assets/0f72526c-49bb-4bb5-849f-2f3da291c026)
 
+
+***
+
+
 # How to setup DMARC in Exchange Online
 
 Before setting up DMARC, you should decide on the policy you want to apply. Think of it as the action the recipient server will take on emails from your domain if they fail DMARC:
 
-**None**: Monitor only; no specific action is taken on emails that fail DMARC checks.
-**Quarantine**: Mark emails that fail DMARC checks as spam or place them in a quarantine folder.
-**Reject**: Completely reject emails that fail DMARC checks, preventing them from being delivered.
+* **None**: Monitor only; no specific action is taken on emails that fail DMARC checks.
+* **Quarantine**: Mark emails that fail DMARC checks as spam or place them in a quarantine folder.
+* **Reject**: Completely reject emails that fail DMARC checks, preventing them from being delivered.
 
 Login to your DNS console, and add a new TXT Record:
 
-**Name/Host**: _dmarc.yourdomain.com (Replace yourdomain.com with your actual domain name.)
-
-**Type**: TXT
-
-**Value/Data**: The DMARC policy record. Here’s a basic example:
+* **Name/Host**: _dmarc.yourdomain.com (Replace yourdomain.com with your actual domain name.)
+* **Type**: TXT
+* **Value/Data**: The DMARC policy record. Here’s a basic example:
 
 _v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com_
+
 _v=DMARC1; p=quarantine; rua=mailto:admin@idiotbox.in; ruf=admin@idiotbox.in; pct=100; sp=none_
 
 ![image](https://github.com/user-attachments/assets/17f3de38-2775-4e40-95f2-ea8442cb7dae)
