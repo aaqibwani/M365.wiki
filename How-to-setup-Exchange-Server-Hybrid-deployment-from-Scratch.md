@@ -18,23 +18,48 @@ For the Exchange Server, create a virtual machine with at least 8 GB (16 GB pref
 # Setting up the Domain Controller 
 For the purpose of this tutorial, we will be installing Windows 2016 Datacenter edition. Once Windows is installed, we need to add the Active Directory Domain Services role on the server. Follow the below steps in order:
 
-Name the Server: Run sysdm.cpl and in the Computer Name tab click on Change. Enter a relevant name for the VM, example DC or DC1.
+* Name the Server: Run sysdm.cpl and in the Computer Name tab click on Change. Enter a relevant name for the VM, example DC or DC1. Click Ok and restart the machine.
 
-![image](https://github.com/user-attachments/assets/042b6c35-6ee6-4583-bfcb-7f838cce21a1)
-
-
-![image](https://github.com/user-attachments/assets/042b6c35-6ee6-4583-bfcb-7f838cce21a1)
+![image](https://github.com/user-attachments/assets/d1004f4c-7660-4a4f-ba32-4c3c87d436be)
 
 
-Configure IP settings: Open cmd and run ipconfig to list the details of your network. Now simultaneously open Network Connections by running ncpa.cpl. Double-click your network adapter and go to Properties. Then double-click on the Internet Protocol Version 4 and select use the following IP address and put the existing IP, subnet mask and gateway you got from the ipconfig command as shown below. Then in the Preferred DNS server put the loopback IP 127.0.0.1. This is to ensure that the IP does not change when we restart the VM, since this VM will also be our DNS server. 
+* Configure IP settings: Open cmd and run ipconfig to list the details of your network. Now simultaneously open Network Connections by running ncpa.cpl. Double-click your network adapter and go to Properties. Then double-click on the Internet Protocol Version 4 and select use the following IP address and put the existing IP, subnet mask and gateway you got from the ipconfig command as shown below. Then in the Preferred DNS server put the loopback IP 127.0.0.1. This is to ensure that the IP does not change when we restart the VM, since this VM will also be our DNS server. 
 
 
-![image](https://github.com/user-attachments/assets/1257c7d8-87ae-48d0-85f7-77b8d86453fd)
+![image](https://github.com/user-attachments/assets/452fc595-6807-42a1-a97c-f3660dd1d095)
 
+* Install ADDS (Active Directory Domain Services) Role: To install AD, go to Server Manager > Manage > Add Roles and Features. In the dialog box, click next, Role based or feature based option will be pre-selected > Click Next. In the next page the current server will be already selected, keep it as it and click Next. In the Select Server roles, tick the checkbox for Active Directory Domain Services. 
 
-Install ADDS (Active Directory Domain Services) Role: To install AD, go to Server Manager > Manage > Add Roles and Features. In the dialog box, click next, Role based or feature based option will be pre-selected > Click Next. In the next page the current server will be already selected, keep it as it and click Next. In the Select Server roles, tick the checkbox for Active Directory Domain Services. 
+![image](https://github.com/user-attachments/assets/bc683017-4ff9-4a95-af9b-099c282b3ae7)
 
-![image](https://github.com/user-attachments/assets/bc2ae27a-81ad-420f-b173-eddbc1079070)
+![image](https://github.com/user-attachments/assets/a7b0f983-3ece-4e06-86ec-5ffa1e5a10d8)
+
+![image](https://github.com/user-attachments/assets/7460393a-1139-4249-952e-9818bb242632)
+
+![image](https://github.com/user-attachments/assets/38d581dc-c35e-4603-bb4d-2ea3fb7400ad)
+
+![image](https://github.com/user-attachments/assets/853e0ff0-4315-4263-acd6-cfb87cde1c51)
+
+![image](https://github.com/user-attachments/assets/0f0a0dd0-7917-41db-8b1c-23e393a575c8)
+
+![image](https://github.com/user-attachments/assets/8a55399f-ae9b-430c-bcd6-6100202df509)
+
+![image](https://github.com/user-attachments/assets/0953c71b-e5b3-4f47-87d8-58b929eaab97)
+
+![image](https://github.com/user-attachments/assets/a18321ab-8450-4733-a621-ead1978fecaf)
+
+![image](https://github.com/user-attachments/assets/8de8802c-0685-4112-b5da-60ff15cfc72e)
+
+![image](https://github.com/user-attachments/assets/4568448a-2a4c-4198-9eab-42a1d3c53868)
+
+![image](https://github.com/user-attachments/assets/9c2c7510-4369-4ede-b5e2-6b220befff4a)
+
+![image](https://github.com/user-attachments/assets/c6f31b32-dbe8-47d3-992d-0e2853db461e)
+
+![image](https://github.com/user-attachments/assets/f38cc62c-f2e3-42c8-92fb-c1311c3fe3a8)
+
+![image](https://github.com/user-attachments/assets/49bcb210-db3d-40a0-9cbf-0dea01f17487)
+
 
 
  
