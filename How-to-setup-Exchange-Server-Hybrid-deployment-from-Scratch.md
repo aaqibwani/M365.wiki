@@ -75,6 +75,52 @@ At this point we are done with installing Active Directory with domain as idiotb
 
 # Installing Exchange Server
 
+Before we start installing Exchange on the VM, we'll need to do a couple other things:
+* Rename the VM (same steps we followed for the DC above), example we rename it to Exch1
+* Connect the VM to the AD domain
+
+Now, we can proceed with the installation of the Exchange Server 2016 prerequisites for Windows Server 2016:
+* Open PowerShell as admin and run the below cmd:
+* `Install-WindowsFeature NET-Framework-45-Core, NET-Framework-45-ASPNET, NET-WCF-HTTP-Activation45, NET-WCF-Pipe-Activation45, NET-WCF-TCP-Activation45, NET-WCF-TCP-PortSharing45, Server-Media-Foundation, RPC-over-HTTP-proxy, RSAT-Clustering, RSAT-Clustering-CmdInterface, RSAT-Clustering-Mgmt, RSAT-Clustering-PowerShell, WAS-Process-Model, Web-Asp-Net45, Web-Basic-Auth, Web-Client-Auth, Web-Digest-Auth, Web-Dir-Browsing, Web-Dyn-Compression, Web-Http-Errors, Web-Http-Logging, Web-Http-Redirect, Web-Http-Tracing, Web-ISAPI-Ext, Web-ISAPI-Filter, Web-Lgcy-Mgmt-Console, Web-Metabase, Web-Mgmt-Console, Web-Mgmt-Service, Web-Net-Ext45, Web-Request-Monitor, Web-Server, Web-Stat-Compression, Web-Static-Content, Web-Windows-Auth, Web-WMI, Windows-Identity-Foundation, RSAT-ADDS`
+* Install [.NET framework ](https://download.visualstudio.microsoft.com/download/pr/014120d7-d689-4305-befd-3cb711108212/0fd66638cde16859462a6243a4629a50/ndp48-x86-x64-allos-enu.exe)
+* Install [December 13, 2016 (KB3206632) security update](https://support.microsoft.com/help/4004227) (You can only install this update if your Windows Server 2016 version is 14393.576 or earlier (circa December, 2016)).
+* Install [Visual C++ Redistributable Package for Visual Studio 2012](https://www.microsoft.com/download/details.aspx?id=30679)
+* Install [Visual C++ Redistributable Package for Visual Studio 2013](https://support.microsoft.com/help/4032938)
+* Install [IIS URL Rewrite Module](https://www.iis.net/downloads/microsoft/url-rewrite) 
+* Install [Microsoft Unified Communications Managed API 4.0, Core Runtime 64-bit](https://www.microsoft.com/download/details.aspx?id=34992) (If you get an error, reboot and try again)
+
+At this point of time, we'll restart the VM a couple of times to ensure all pending reboots are complete.
+
+## Installing the Exchange 2016 Server:
+Mount the Exchange Server ISO, open command prompt as an admin and navigate to the root of the drive where the ISO was mounted, then run the below commands:
+Example, if the ISO was mounted on D drive, run
+
+`cd D:`
+
+### Extend the AD Schema to include the Exchange attributes
+`<Virtual DVD drive letter>:\Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareSchema`
+
+Example: `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareSchema`
+
+
+### Preparing the AD to create containers, objects, and other items in Active Directory to store information
+`<Virtual DVD drive letter>:\Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareAD /OrganizationName:"<Organization name>"`
+
+Example: `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareAD /OrganizationName:"Evil Corp"`
+
+### Preparing the Domain to create additional containers and security groups, and set the permissions so Exchange can access them
+`<Virtual DVD drive letter>:\Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareAllDomains`
+
+Example: `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareAllDomains`
+
+### Installing the Mailbox server Role
+`Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /Mode:Install /Roles:Mailbox /on:"Evil Corp"`
+
+### Post installation configurations:
+
+* Renaming the Virtual Directories 
+
+* Purchasing a 3rd party SAN certificate for the domain
 
 # Setting up AD Connect
 
