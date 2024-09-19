@@ -46,45 +46,72 @@ The SCL score ranges from -1 to 9:
 > 0-1: Not likely to be spam.
 
 > 2-4: Slightly suspicious, but not classified as spam.
+
 > 5-6: Likely to be spam (sent to Junk Email folder).
+
 > 7-9: Highly likely to be spam (blocked or quarantined).
 
 SFV (Spam filtering verdict): tells you why the email was marked as SPAM or not:
 
 > SFV:BLK Filtering was skipped and the message was blocked because it was sent from an address in a user's Blocked Senders list.
+
 > SFV:NSPM Spam filtering marked the message as nonspam and the message was sent to the intended recipients.
+
 > SFV:SFE Filtering was skipped and the message was allowed because it was sent from an address in a user's Safe Senders list.
+
 > SFV:SKA The message skipped spam filtering and was delivered to the Inbox because the sender was in the allowed senders list or allowed domains list in an anti-spam policy. 
+
 > SFV:SKB The message was marked as spam because it matched a sender in the blocked senders list or blocked domains list in an anti-spam policy. 
+
 > SFV:SKN The message was marked as nonspam before processing by spam filtering. For example, the message was marked as SCL -1 or Bypass spam filtering by a mail flow rule.
+
 > SFV:SKQ The message was released from the quarantine and was sent to the intended recipients.
+
 > SFV:SKS The message was marked as spam before processing by spam filtering. For example, the message was marked as SCL 5 to 9 by a mail flow rule.
+
 > SFV:SPM The message was marked as spam by spam filtering.
+
 > SRV:BULK The message was identified as bulk email by spam filtering and the bulk complaint level (BCL) threshold. When the MarkAsSpamBulkMail parameter is On (it's on by default), a bulk email message is marked as spam (SCL 6).
 
 IPV (IP Filter Verdict): Refers to the outcome of evaluating the reputation of the sender's IP address
 
-IPV:CAL The message skipped spam filtering because the source IP address was in the IP Allow List. For more information, see Configure connection filtering.
-IPV:NLI The IP address wasn't found on any IP reputation list.
+> IPV:CAL The message skipped spam filtering because the source IP address was in the IP Allow List. For more information, see Configure connection filtering.
+
+> IPV:NLI The IP address wasn't found on any IP reputation list.
 
 
 CAT (in Source Header field): The category of protection policy that's applied to the message:
 
 > AMP: Anti-malware
+
 > BULK: Bulk
+
 > DIMP: Domain impersonation*
+
 > FTBP: Anti-malware common attachments filter
+
 > GIMP: Mailbox intelligence impersonation*
+
 > HPHSH or HPHISH: High confidence phishing
+
 > HSPM: High confidence spam
+
 > INTOS: Intra-Organization phishing
+
 > MALW: Malware
+
 > OSPM: Outbound spam
+
 > PHSH: Phishing
+
 > SAP: Safe Attachments*
+
 > SPM: Spam
+
 > SPOOF: Spoofing
+
 > UIMP: User impersonation*
+
 
 The different values of the above parameters in the Forefront Anti-Spam Report Header are described here: https://learn.microsoft.com/en-us/defender-office-365/message-headers-eop-mdo 	
 
