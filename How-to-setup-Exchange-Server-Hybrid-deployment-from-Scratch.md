@@ -76,8 +76,13 @@ At this point we are done with installing Active Directory with domain as idiotb
 # Installing Exchange Server
 
 Before we start installing Exchange on the VM, we'll need to do a couple other things:
+* Change the DNS server to the DC we previously created:
+![Screenshot 2024-10-10 185518](https://github.com/user-attachments/assets/9c134ba5-711e-4121-8114-2f871aabcaf2)
+
 * Rename the VM (same steps we followed for the DC above), example we rename it to Exch1
 * Connect the VM to the AD domain
+![Screenshot 2024-10-10 185710](https://github.com/user-attachments/assets/d38cc5f2-ecc5-4a2e-8dd0-39d2f3167f16)
+
 
 Now, we can proceed with the installation of the Exchange Server 2016 prerequisites for Windows Server 2016:
 * Open PowerShell as admin and run the below cmd:
@@ -88,10 +93,14 @@ Now, we can proceed with the installation of the Exchange Server 2016 prerequisi
 * Install [Visual C++ Redistributable Package for Visual Studio 2013](https://support.microsoft.com/help/4032938)
 * Install [IIS URL Rewrite Module](https://www.iis.net/downloads/microsoft/url-rewrite) 
 * Install [Microsoft Unified Communications Managed API 4.0, Core Runtime 64-bit](https://www.microsoft.com/download/details.aspx?id=34992) (If you get an error, reboot and try again)
+![image](https://github.com/user-attachments/assets/5ffc5660-46ff-4f16-9533-fc25889b4bdc)
 
 At this point of time, we'll restart the VM a couple of times to ensure all pending reboots are complete.
 
 ## Installing the Exchange 2016 Server:
+After you restart the server, make sure to log back in using an AD admin account. If you have followed the previous steps, it will be default Administrator account we setup for our DC. Else, it needs to be an admin account with Domain Admin and Schema Admin privileges. 
+![image](https://github.com/user-attachments/assets/cd0f98de-ba55-4bb9-88f4-2b60735ac9a7)
+
 Mount the Exchange Server ISO, open command prompt as an admin and navigate to the root of the drive where the ISO was mounted, then run the below commands:
 Example, if the ISO was mounted on D drive, run
 
