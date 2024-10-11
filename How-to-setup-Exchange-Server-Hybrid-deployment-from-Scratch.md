@@ -111,6 +111,7 @@ Example, if the ISO was mounted on D drive, run
 
 Example: `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareSchema`
 
+![image](https://github.com/user-attachments/assets/784975af-f7e8-4b37-a411-a920c3cb2ca8)
 
 ### Preparing the AD to create containers, objects, and other items in Active Directory to store information
 `<Virtual DVD drive letter>:\Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareAD /OrganizationName:"<Organization name>"`
@@ -121,6 +122,7 @@ Example: `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /Prepare
 `<Virtual DVD drive letter>:\Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareAllDomains`
 
 Example: `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /PrepareAllDomains`
+![image](https://github.com/user-attachments/assets/1fae62be-bd45-416d-858e-2416f8d94526)
 
 ### Installing the Mailbox server Role
 `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /Mode:Install /Roles:Mailbox /on:"Evil Corp"`
@@ -133,8 +135,8 @@ Example: `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /Prepare
 
 # Setting up AD Connect
 
+Download AADConnect (Microsoft Entra Connect) tool from [Microsoft Entra Connect](https://www.microsoft.com/en-us/download/details.aspx?id=47594)
 
-
-
+## Install and Configure AADConnect
 
 # Configuring Exchange Hybrid
