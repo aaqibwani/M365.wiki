@@ -127,15 +127,34 @@ Example: `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /Prepare
 ### Installing the Mailbox server Role
 `Setup.exe /IAcceptExchangeServerLicenseTerms_DiagnosticDataON /Mode:Install /Roles:Mailbox /on:"Evil Corp"`
 
+![image](https://github.com/user-attachments/assets/870aad30-cf83-4c9a-903e-fa49e69ba6e4)
+
+### Verify Installation
+Check if all the required Exchange services are running:
+
+![image](https://github.com/user-attachments/assets/c2d51f65-fd4b-483c-8ce9-c43f50ef543f)
+
+Check if you are able to access ECP and OWA
+
+![image](https://github.com/user-attachments/assets/1ea3ed28-8420-4808-aae1-fd7b40f36b88)
+
+Check if you are able to access Exchange Management Shell 
+
+![image](https://github.com/user-attachments/assets/e586ed1c-fe4a-44d0-879c-b0c0f3c332c8)
+
+
 ### Post installation configurations:
 
 * Renaming the Virtual Directories 
+
 
 * Purchasing a 3rd party SAN certificate for the domain
 
 # Setting up AD Connect
 
 Download AADConnect (Microsoft Entra Connect) tool from [Microsoft Entra Connect](https://www.microsoft.com/en-us/download/details.aspx?id=47594)
+
+
 
 ## Install and Configure AADConnect
 
