@@ -150,12 +150,42 @@ Check if you are able to access Exchange Management Shell
 
 * Purchasing a 3rd party SAN certificate for the domain
 
-# Setting up AD Connect
+
+## Install and Configure AADConnect
 
 Download AADConnect (Microsoft Entra Connect) tool from [Microsoft Entra Connect](https://www.microsoft.com/en-us/download/details.aspx?id=47594)
 
+![Screenshot 2024-10-12 015055](https://github.com/user-attachments/assets/0066fb33-03ab-4893-a81d-6306b5996a17)
 
+![Screenshot 2024-10-12 015214](https://github.com/user-attachments/assets/57d4b1f8-d889-48ea-8724-277205a9e7fd)
 
-## Install and Configure AADConnect
+![Screenshot 2024-10-12 020114](https://github.com/user-attachments/assets/d1b453a4-426c-4085-8740-70e552c338c1)
+
+![Screenshot 2024-10-12 020147](https://github.com/user-attachments/assets/c92237cf-afd1-4780-92e4-66cf7406c98e)
+
+![Screenshot 2024-10-12 020312](https://github.com/user-attachments/assets/57793b49-1a32-4598-93be-e816adf5d87d)
+
+![Screenshot 2024-10-12 020400](https://github.com/user-attachments/assets/64bb1f5f-717e-4a13-9bf5-b78cce6b3373)
+
+![Screenshot 2024-10-12 020436](https://github.com/user-attachments/assets/dc169851-5ae4-4651-ab00-500a75a24e88)
+
+![Screenshot 2024-10-12 020450](https://github.com/user-attachments/assets/62aac2bd-1ac3-453d-bd54-d09d3d3e1ecb)
+
+![Screenshot 2024-10-12 020504](https://github.com/user-attachments/assets/c147d233-facf-4396-8cab-fe93369e8f2c)
+
+![Screenshot 2024-10-12 020522](https://github.com/user-attachments/assets/56d26070-3f5b-41e5-89aa-5a53c565dbd9)
+
+![Screenshot 2024-10-12 020640](https://github.com/user-attachments/assets/d1461a91-2181-41d8-9d0c-41ff43de9884)
+
+![Screenshot 2024-10-12 020658](https://github.com/user-attachments/assets/5517a981-5152-487e-bcfe-2d30fa1df4e7)
+
+![Screenshot 2024-10-12 021318](https://github.com/user-attachments/assets/564ca551-886f-4dec-8dca-c11d05c4a459)
+
+![Screenshot 2024-10-12 021912](https://github.com/user-attachments/assets/f87dd734-4b03-4d5e-a9c8-804ded470429)
+
+![Screenshot 2024-10-12 022056](https://github.com/user-attachments/assets/b20e6d6d-cc8d-4c4e-b11d-88204db1147c)
+
+![Screenshot 2024-10-12 022309](https://github.com/user-attachments/assets/164d580b-e47c-4d7e-890f-423f80bca875)
+
 
 # Configuring Exchange Hybrid
