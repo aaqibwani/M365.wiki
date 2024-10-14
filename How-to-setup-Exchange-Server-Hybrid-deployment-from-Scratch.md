@@ -153,19 +153,27 @@ Check if you are able to access Exchange Management Shell
 
 ## Install and Configure AADConnect
 
-Download AADConnect (Microsoft Entra Connect) tool from [Microsoft Entra Connect](https://www.microsoft.com/en-us/download/details.aspx?id=47594)
+* Download AADConnect (Microsoft Entra Connect) tool from [Microsoft Entra Connect](https://www.microsoft.com/en-us/download/details.aspx?id=47594)
+* Install AADConnect. Use custom installation.
+* On the User Sign-in page, we will select Password Hash Synchronization and enable Single Sign-on for the purpose of this tutorial. Read more about PHS and SSO:
 
 ![Screenshot 2024-10-12 015055](https://github.com/user-attachments/assets/0066fb33-03ab-4893-a81d-6306b5996a17)
 
+* Enter the username of the AAD account with the following least privileges:
+
 ![Screenshot 2024-10-12 015214](https://github.com/user-attachments/assets/57d4b1f8-d889-48ea-8724-277205a9e7fd)
 
-![Screenshot 2024-10-12 020114](https://github.com/user-attachments/assets/d1b453a4-426c-4085-8740-70e552c338c1)
+* Let AADConnect create a separate AD account that will be used for synchronization. Enter your Admin credentials to validate: 
 
 ![Screenshot 2024-10-12 020147](https://github.com/user-attachments/assets/c92237cf-afd1-4780-92e4-66cf7406c98e)
 
 ![Screenshot 2024-10-12 020312](https://github.com/user-attachments/assets/57793b49-1a32-4598-93be-e816adf5d87d)
 
+* Since I have not added the idiotbox.com domain to my M365 tenant (as I do not own this), I will click on 'Continue without matching...'. But you can add your custom domain to M365.
+
 ![Screenshot 2024-10-12 020400](https://github.com/user-attachments/assets/64bb1f5f-717e-4a13-9bf5-b78cce6b3373)
+
+* Select the OU's whose objects you want to sync to AAD. I have selected the Users and Computers default OU, however you can create a new OU and use it as well.
 
 ![Screenshot 2024-10-12 020436](https://github.com/user-attachments/assets/dc169851-5ae4-4651-ab00-500a75a24e88)
 
