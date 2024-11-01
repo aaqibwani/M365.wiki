@@ -26,12 +26,15 @@
 `Import-ExchangeCertificate -Server <server_name> -FileData ([System.IO.File]::ReadAllBytes('\\<server_name>\c$\<path>\mail.pfx')) -Password (Get-Credential).password`
 
 <img src="https://github.com/user-attachments/assets/d813e7af-f7f8-41c9-aa99-c98809bf3c3f" width=80% height=60%>
+
+* Now if you go to EAC, you can see the certificate added to the Server. However, the certificate has not yet been enabled. We'll need to enable it for IIS (EAC,OWA) and SMTP OR IMAP and POP if required. 
+
 <img src="https://github.com/user-attachments/assets/6b3e7d8e-c05d-4bbd-8bff-4469c8b13d21" width=80% height=60%>
 
 * Enable the certificate for IIS and SMTP services using the below cmd:
 
 `Enable-ExchangeCertificate -Thumbprint 8470DC4875E15EC0838013BCA14172FCEF9B0501 -Services SMTP,IIS`
 
-<img src="https://github.com/user-attachments/assets/0c797965-58af-4468-ab5a-c40957dcca6b" width=40% height=30%>
-
 ![Screenshot 2024-09-08 022528](https://github.com/user-attachments/assets/98556073-a894-44f8-bbb8-b28443799f3d)
+
+* You have successfully installed and enabled the certificate on the Exchange Server. You can now export and import the same certificate on other Exchange Servers as well. 
