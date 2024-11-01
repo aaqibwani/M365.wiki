@@ -48,6 +48,8 @@ For the purpose of this tutorial, we will be installing Windows 2016 Datacenter 
 
 <img src="https://github.com/user-attachments/assets/a18321ab-8450-4733-a621-ead1978fecaf" width=50% height=30%>
 
+* Here you need to add your domain that you own OR you can also add a .local domain. If you already have ADDS setup, you can add the UPN suffix. 
+
 <img src="https://github.com/user-attachments/assets/8de8802c-0685-4112-b5da-60ff15cfc72e" width=50% height=30%>
 
 <img src="https://github.com/user-attachments/assets/4568448a-2a4c-4198-9eab-42a1d3c53868" width=50% height=30%>
@@ -69,6 +71,12 @@ Reboot the machine and login to the Domain:
 ![image](https://github.com/user-attachments/assets/712fe3ca-34b4-40e2-a0a4-3abb22a92839)
 
 At this point we are done with installing Active Directory with domain as idiotbox.com. We can now create the users or groups if required. We can now proceed with the installation of Exchange Server. 
+
+In case you already have ADDS setup with a different domain or have a .local domain, you can add the UPN suffix using AD Domains & Trusts as below, the important thing is that one of these domains needs to be verified in M365 as well. 
+
+![Screenshot 2024-11-01 145411](https://github.com/user-attachments/assets/d71bb1e2-15bd-46b8-a8de-addd377a58b2)
+
+![image](https://github.com/user-attachments/assets/d4220d0e-49d2-4fdc-98ad-aa752cb57dde)
 
 
 ***
@@ -150,6 +158,7 @@ Check if you are able to access Exchange Management Shell
 
 * Purchasing a 3rd party SAN certificate for the domain
 
+You can either purchase a 3rd party SSL certificate or [Get and install a FREE Exchange SAN certificate](https://github.com/aaqibwani/M365/wiki/Get-and-install-a-FREE-Exchange-SAN-certificate-(Let's-Encrypt))
 
 ## Install and Configure AADConnect
 
@@ -197,3 +206,79 @@ Check if you are able to access Exchange Management Shell
 
 
 # Configuring Exchange Hybrid
+
+* Download the Hybrid Configuration wizard from aka.ms/hybridwizard. Use Internet Explorer or Edge to download else you will get an error about different Security Zones
+![Screenshot 2024-10-15 225124](https://github.com/user-attachments/assets/958dfc5a-1e7b-4dcf-9489-4bcd62ef4804)
+
+![Screenshot 2024-10-15 225223](https://github.com/user-attachments/assets/6505fd1b-d1f9-4f4f-a39e-fbc315521a7b)
+
+* If you get an error saying download is blocked, enable the downloads from:
+
+![Screenshot 2024-10-15 230131](https://github.com/user-attachments/assets/cb880f52-bbb8-46f7-8426-80551f91b130)
+
+* The HCW will open:
+![Screenshot 2024-10-15 225337](https://github.com/user-attachments/assets/9d66cb2d-2f1f-4280-b944-3f4d43a0f5c4)
+
+* Click on Next and select license this server. Your Exchange Server will be licensed:
+![Screenshot 2024-10-15 232943](https://github.com/user-attachments/assets/64c95177-f6cf-48e4-a4e3-0269713aa3ce)
+
+* Click Next and sign in to your AAD account with a Global Admin or Exchange Admin role.
+
+![Screenshot 2024-11-01 153734](https://github.com/user-attachments/assets/489eadcf-c525-4a76-ad11-bd73c403b2b3)
+
+* Click Next and select Full Hybrid
+
+![Screenshot 2024-10-15 233035](https://github.com/user-attachments/assets/694b6956-b523-4808-8ee5-495ed9c79870)
+
+* We can either go with Classic or Modern Hybrid depending upon if we procured a 3rd party SAN certificate and have the EWS virtual directory published in public DNS. For the purpose of this lab, we will go with Modern Hybrid. 
+
+![Screenshot 2024-11-01 154022](https://github.com/user-attachments/assets/b3d4d4f3-7b1b-462f-801a-b8af55918601)
+
+* Keep the default selection:
+
+![Screenshot 2024-11-01 154044](https://github.com/user-attachments/assets/45230e34-ae33-405e-95ff-aea83e21ea2d)
+
+* If you have not configured the Virtual Directories and populated the Internal/External URLs particularly the External URL for EWS, it will ask you to do that, enter the domain that has a public DNS:
+
+![Screenshot 2024-11-01 154144](https://github.com/user-attachments/assets/9f255565-1731-449e-855f-236159717043)
+
+* Enter the On-prem Admin credentials, this account will be used for hybrid mailbox migrations. It is also possible that the password expires in the near future. At that time you'll have to update the migration endpoint using PowerShell:
+
+![Screenshot 2024-11-01 154216](https://github.com/user-attachments/assets/2e049043-1c2c-4e1b-b82e-5a082c7db65d)
+
+* Now, the Hybrid Agent setup will happen:
+
+![Screenshot 2024-11-01 154744](https://github.com/user-attachments/assets/d439c1ad-b04f-4893-b3dd-79aead74670f)
+
+* On the next page, we will select CAS, as we do not intend to deploy an Edge Server:
+
+![Screenshot 2024-11-01 154756](https://github.com/user-attachments/assets/7d2aae78-4509-4811-b54b-520050671d40)
+
+* Next, you'll be asked to select the server to host the Receive and Send Connectors:
+
+![Screenshot 2024-11-01 154811](https://github.com/user-attachments/assets/f2a94480-03b5-431b-a957-e20b837bc553)
+
+![Screenshot 2024-11-01 154826](https://github.com/user-attachments/assets/f6b0921f-3507-4bb2-8459-1d623e3003f5)
+
+* Next, you'll be asked to select the certificate. If you have installed a 3rd party certificate, you'll select that one.
+* Next, enter the FQDN of your organization 
+* The setup will complete or maybe have one or more issues. Depending upon the issues you encounter, you can fix them later by running the respective cmdlets in EMS:
+
+![Screenshot 2024-11-01 163136](https://github.com/user-attachments/assets/78aa7564-725a-443c-b07e-83b5f3bd38fe)
+
+I received an error because I did not install a new certificate on the server, however I can safely close it and later configure it manually. 
+
+## Verify Exchange Hybrid Setup
+
+* We can now try to provision a remote mailbox from Exchange on-premises and verify that the mailbox is provisioned in Exchange Online:
+* Open EMS and run:
+
+![Screenshot 2024-11-01 231731](https://github.com/user-attachments/assets/68a811fc-2238-481b-8369-0dbc68e09e40)
+
+* Then run Delta Sync or wait for the next sync cycle
+* Verify the mailbox is created in Exchange Online:
+
+![image](https://github.com/user-attachments/assets/c5f0c77f-acd9-474a-961b-a255329b1147)
+
+Our Exchange Hybrid Setup is complete!
+   
