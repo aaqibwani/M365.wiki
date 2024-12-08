@@ -48,3 +48,39 @@ Once you've identified any accounts that failed to sync, you can run the followi
 4. Run the below for the affected user:
 
 > `Set-MsolUser -UserPrincipalName user@domain.com -ImmutableId $immutableID`
+
+### Disable Soft matching
+
+To disable soft matching, use the [Update-MgDirectoryOnPremiseSynchronization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization) Microsoft Graph PowerShell cmdlet:
+
+`Connect-MgGraph -Scopes "OnPremDirectorySynchronization.ReadWrite.All"`
+
+`$OnPremSync = Get-MgDirectoryOnPremiseSynchronization`
+`$OnPremSync.Features.BlockSoftMatchEnabled = $true`
+`Update-MgDirectoryOnPremiseSynchronization -OnPremisesDirectorySynchronizationId $OnPremSync.Id -Features $OnPremSync.Features`
+
+### Disable Hard matching
+
+To disable hard matching, use the [Update-MgDirectoryOnPremiseSynchronization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization) Microsoft Graph PowerShell cmdlet:
+
+`Connect-MgGraph -Scopes "OnPremDirectorySynchronization.ReadWrite.All"`
+
+`$OnPremSync = Get-MgDirectoryOnPremiseSynchronization`
+`$OnPremSync.Features.BlockCloudObjectTakeoverThroughHardMatchEnabled = $true`
+`Update-MgDirectoryOnPremiseSynchronization -OnPremisesDirectorySynchronizationId $OnPremSync.Id -Features $OnPremSync.Features`
+
+### Other objects than users
+
+For mail-enabled groups and contacts, you can soft match based on proxyAddresses. Hard match isn't applicable since you can only update the sourceAnchor/immutableID (using PowerShell) on Users only. For groups that aren't mail-enabled, there's currently no support for soft match or hard match.
+
+### Admin role considerations
+
+To protect from untrusted on-premises users, Microsoft Entra ID won't match on-premises users with cloud users that have an admin role. This behavior is by default. To work around this, you can do the following steps:
+
+1. Remove the directory roles from the cloud-only user object.
+2. Hard-delete the quarantined object in the cloud.
+3. Trigger a sync.
+4. Optionally, add the directory roles back to the user object in cloud once the matching is done.
+
+
+
