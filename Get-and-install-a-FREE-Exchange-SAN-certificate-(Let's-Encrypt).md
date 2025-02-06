@@ -23,7 +23,7 @@
 * Convert both the files to a PFX file: https://github.com/aaqibwani/M365/wiki/Create-a-PFX-certificate-from-a-CRT-and-private-key-using-Windows
 * Save the file on your Exchange server and then run the below cmd in EMS: 
 
-`Import-ExchangeCertificate -Server <server_name> -FileData ([System.IO.File]::ReadAllBytes('\\<server_name>\c$\<path>\mail.pfx')) -Password (Get-Credential).password`
+`Import-ExchangeCertificate -Server <server_name> -FileData ([System.IO.File]::ReadAllBytes('\\<server_name>\c$\<path>\mail.pfx')) -Password (ConvertTo-SecureString -String '<password>' -AsPlainText -Force)`
 
 <img src="https://github.com/user-attachments/assets/d813e7af-f7f8-41c9-aa99-c98809bf3c3f" width=80% height=60%>
 
