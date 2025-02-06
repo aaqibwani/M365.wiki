@@ -6,7 +6,7 @@
 
 `$cert = Get-ExchangeCertificate -Thumbprint <paste the thumbprint here>`
 
-`$tlscertificatename = "$($cert.Issuer) $($cert.Subject)"`
+`$tlscertificatename = "<I>" + $($cert.Issuer) + "<S>" + $($cert.Subject)`
 
 `Set-SendConnector "Outbound to Office 365" -TlsCertificateName $tlscertificatename`
 
