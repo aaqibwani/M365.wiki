@@ -22,7 +22,10 @@ You can capture a network trace in Windows without installing Wireshark by using
 5. **Convert the etl Trace to pcapng**:
    - The trace will be saved as an `.etl` file in the specified location. You can convert this file to a format readable by Wireshark using `Etl2Pcapng` https://github.com/microsoft/etl2pcapng 
    -  Open Command Prompt and navigate to the directory where etl2pcapng is installed
-   -  Run `etl2pcapng.exe nettrace.etl nettrace.pcapng`
+   -  Run 
+```
+etl2pcapng.exe nettrace.etl nettrace.pcapng
+```
 
 6. **View the Trace**
    -  Open WireShark
