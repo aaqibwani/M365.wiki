@@ -4,74 +4,80 @@ Enabling the use of Sensitivity labels for SharePoint sites, Teams, M365 groups 
 
 1. Install the MS Graph Module and connect using Global Admin. Ensure you have at least one Entra ID P1 license:
 
-`Install-Module Microsoft.Graph -Scope CurrentUser`
+```
+Install-Module Microsoft.Graph -Scope CurrentUser
 
-`Install-Module Microsoft.Graph.Beta -Scope CurrentUser`
+Install-Module Microsoft.Graph.Beta -Scope CurrentUser
 
-`Connect-MgGraph -Scopes "Directory.ReadWrite.All`
-
-
+Connect-MgGraph -Scopes "Directory.ReadWrite.All
+```
 
 
 2. Fetch the current group settings for the Microsoft Entra organization and display the current group settings:
 
-> `$grpUnifiedSetting = Get-MgBetaDirectorySetting | Where-Object { $_.Values.Name -eq "EnableMIPLabels" }`
+```
+$grpUnifiedSetting = Get-MgBetaDirectorySetting | Where-Object { $_.Values.Name -eq "EnableMIPLabels" }
 
-> `$grpUnifiedSetting.Values`
+$grpUnifiedSetting.Values
+```
 
 If the sensitivity label was enabled previously, you see EnableMIPLabels = True. In this case, you don't need to do anything. (_Proceed to the next section_)
 
 3. If no group settings were created for this Microsoft Entra organization, you get an empty screen. In this case, you must change the default settings and create a new settings object using a settings template:
 
-> `$TemplateId = (Get-MgBetaDirectorySettingTemplate | where { $_.DisplayName -eq "Group.Unified" }).Id`
+```
+$TemplateId = (Get-MgBetaDirectorySettingTemplate | where { $_.DisplayName -eq "Group.Unified" }).Id
 
-> `$Template = Get-MgBetaDirectorySettingTemplate | where -Property Id -Value $TemplateId -EQ`
+$Template = Get-MgBetaDirectorySettingTemplate | where -Property Id -Value $TemplateId -EQ
+```
 
 4. Create an object that contains values to be used to enable sensitivity labels.
 
-`$params = @{`
-
-   `templateId = "$TemplateId"`
-
-   `values = @(`
-
-      `@{`
-
-         `name = "EnableMIPLabels"`
-
-         `value = "True"`
-
-      `}`
-
-   `)`
-
-`}`
+```
+$params = @{
+   templateId = "$TemplateId"
+   values = @(
+      @{
+         name = "EnableMIPLabels"
+         value = "True"
+      }
+   )
+}
+```
 
 5. Create the directory setting:
 
-> `New-MgBetaDirectorySetting -BodyParameter $params`
+```
+New-MgBetaDirectorySetting -BodyParameter $params
 
-> `$Setting = Get-MgBetaDirectorySetting | where { $_.DisplayName -eq "Group.Unified"}`
+$Setting = Get-MgBetaDirectorySetting | where { $_.DisplayName -eq "Group.Unified"}
 
-> `$Setting.Values`
+$Setting.Values
+```
 
 5. You should now see **EnableMIPLabels = True**. Update the value by using the below cmdlet:
 
-> `Update-MgBetaDirectorySetting -DirectorySettingId $Setting.Id -BodyParameter $params`
+```
+Update-MgBetaDirectorySetting -DirectorySettingId $Setting.Id -BodyParameter $params
+```
 
 ## Enable sensitivity labels for containers and synchronize labels
 
 1. Install the Exchange Online module and connect to the Security and Compliance PowerShell:
 
-> `Install-Module -Name ExchangeOnlineManagement -Scope CurrentUser`
+```
+Install-Module -Name ExchangeOnlineManagement -Scope CurrentUser
 
-> `Set-ExecutionPolicy RemoteSigned`
+Set-ExecutionPolicy RemoteSigned
 
-> `Connect-IPPSSession`
+Connect-IPPSSession
+```
 
 2. Run the following command to ensure your sensitivity labels can be used with Microsoft 365 groups:
 
-> `Execute-AzureAdLabelSync`
+```
+Execute-AzureAdLabelSync
+```
 
 Wait up to 24 hrs and you should be able to apply Sensitivity labels to a SharePoint Sites, OneDrive files, Teams meetings, M365 groups. 
 
@@ -83,13 +89,17 @@ Users however will not be able to apply Sensitivity labels in M365 online apps l
 
 2. Import and connect to the SPO PowerShell:
 
-> `Import-Module Microsoft.Online.SharePoint.PowerShell -DisableNameChecking`
+```
+Import-Module Microsoft.Online.SharePoint.PowerShell -DisableNameChecking
 
-> `Connect-SPOService -url "https://<your tenant name>-admin.sharepoint.com"`
+Connect-SPOService -url "https://<your tenant name>-admin.sharepoint.com"
+```
 
 3. Enable the use of Sensitivity labels:
 
-> `Set-SPOTenant -EnableAIPIntegration $true`
+```
+Set-SPOTenant -EnableAIPIntegration $true
+```
 
 ## Considerations:
 
