@@ -140,7 +140,7 @@ You can ignore the error I received:
 
 * Go to Exchange Admin Portal and add the mailboxes to be migrated as members to the group created in the above steps.
 
-Step 4: Prepare MailUsers in the target
+### Step 4: Prepare MailUsers in the target
 
 
 
