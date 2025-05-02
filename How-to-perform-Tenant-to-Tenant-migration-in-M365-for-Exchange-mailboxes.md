@@ -112,19 +112,12 @@ If ($null -eq $existingOrgRel)
 
 # Step 3: Setup the source tenant:
 
-* Go to Exchange Admin Portal and create a mail enabled security group and add the mailboxes as members that need to be migrated:
-
-![image](https://github.com/user-attachments/assets/145c84d9-701f-4641-8787-92880298c0f8)
-
-![image](https://github.com/user-attachments/assets/c0962967-1d6d-4d8c-aeb8-d6f3dadbc5f9)
-
-
-* Connect to EXO PowerShell in the Source tenant. Copy the below script and populate the fields and paste it in source EXO PowerShell:
+* Connect to EXO PowerShell using the Source tenant credentials. Copy the below script and populate the fields and paste it in source EXO PowerShell. This will create a mail enabled security group and Organization Relationship in Exchange.
 
 ```
 $targetTenantId = "[tenant ID of target tenant where the mailboxes are being moved to]"
 $appId = "[application ID of the mailbox migration app you consented to]"
-$scope = "[name of the mail enabled security group that contains the list of users who are allowed to migrate]"
+$scope = "[Provide a name for the mail enabled security group that will contain the list of users who are allowed to migrate]"
 $orgrelname = "[name of your new organization relationship]"
 $dehydrated = Get-OrganizationConfig | select isdehydrated
 if ($dehydrated.isdehydrated -eq $true) {Enable-OrganizationCustomization}
@@ -141,11 +134,13 @@ If ($null -eq $existingOrgRel)
 }
 ```
 
-![image](https://github.com/user-attachments/assets/11920bda-8ff8-476a-a39d-5e6556d5edfe)
-
-![image](https://github.com/user-attachments/assets/9313f780-9729-4392-b57b-e6dd23d37c4a)
-
 You can ignore the error I received:
 
 ![image](https://github.com/user-attachments/assets/c26d7a29-36ab-4cd2-8def-4c363d497c0f)
+
+* Go to Exchange Admin Portal and add the mailboxes to be migrated as members to the group created in the above steps.
+
+Step 4: Prepare MailUsers in the target
+
+
 
