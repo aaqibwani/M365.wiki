@@ -53,3 +53,23 @@ Open the CSR .req file and copy the contents and paste as below. The process may
 
 ### Import the certificate in Exchange
 
+
+```
+Import-ExchangeCertificate -FileData ([System.IO.File]::ReadAllBytes('\\MS01\C$\temp\certificat
+e.crt')) -PrivateKeyExportable:$true -Password (ConvertTo-SecureString -String 'mypassword' -AsPlainText -Force)
+```
+
+![image](https://github.com/user-attachments/assets/ed4b2725-4708-4298-acf8-6bcc75cb22b3)
+
+![image](https://github.com/user-attachments/assets/7c6b7113-982f-4916-8ed7-0795ef5a584e)
+
+### Bind the certificate to the IIS and SMTP services
+
+```
+Enable-ExchangeCertificate -Thumbprint <NewThumbprint> -Services IIS,SMTP
+```
+![image](https://github.com/user-attachments/assets/ed1b7941-1ff1-415a-9d68-469831063b09)
+
+![image](https://github.com/user-attachments/assets/f9ad5280-4c62-4876-b10f-a94ded5849c6)
+
+
