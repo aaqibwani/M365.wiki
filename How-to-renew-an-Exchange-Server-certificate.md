@@ -141,12 +141,19 @@ Remove-ExchangeCertificate -Thumbprint EB287621198A3307EC3D5C177733A8491E86C9AD
 
 ![image](https://github.com/user-attachments/assets/2e4e61a1-48aa-4463-bb82-9edf780cf519)
 
+* Verify the IIS bindings. Open IIS manager (inetmgr). Go to <Server Name> > Sites > Default Web Site and ensure all https port 443 have the new certificate updated:
 
-* Then verify the new certificate is being used for SMTP by analyzing the protocol logs on the send connector.
+![image](https://github.com/user-attachments/assets/42afa2e1-49aa-4b48-a93f-fb12510ed42f)
+
+
+* Then verify the new certificate is being used for SMTP by analyzing the protocol logs on the send connector. Protocol logs will be stored at %ExchangeInstallPath%\TransportRoles\Logs\Hub\ProtocolLog\SmtpSend. To confirm, run:
+
+```
+Get-TransportService | Select-Object Name, SendProtocolLogPath
+```
 
 
 * If protocol logging is disabled, enable it first:
-
 
 ```
 Set-SendConnector -Identity "Outbound to Office 365 - ca3bd31d-e12a-4bb6-820f-666ca3a9bd24" -Pr
