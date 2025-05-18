@@ -14,33 +14,35 @@ Go to the Exchange Admin Center and under Mail Flow perform a message trace and 
 ## Analyzing Message Headers
 Copy the message header from Explorer, open Message Header Analyzer https://mha.azurewebsites.net/ and click on Analyze Headers. For the purpose of this demonstration, we are assuming that the MX is pointed to M365 (without any immediate hops in between). Note the below points when analyzing message headers:
 
-The SPF domain is recorded in the Authentication-Results header as smtp.mailfrom, smtp.helo or smtp.ehlo and refers to the 5321.MailFrom domain or the domain provided as HELO/EHLO respectively.
+* The SPF domain is recorded in the Authentication-Results header as smtp.mailfrom, smtp.helo or smtp.ehlo and refers to the 5321.MailFrom domain or the domain provided as HELO/EHLO respectively.
 
-The DKIM domain is recorded in the Authentication-Results header as header.d and is specified when DKIM signing is applied to the message.
+* The DKIM domain is recorded in the Authentication-Results header as header.d and is specified when DKIM signing is applied to the message.
 
-The 5322.From address is recorded in the Authentication-Results header as header.from. This is the domain part of the From: address.
+* The 5322.From address is recorded in the Authentication-Results header as header.from. This is the domain part of the From: address.
 
 
 Using the above email as example, lets analyze the Message Headers:
 
 ![image](https://github.com/user-attachments/assets/e6b261f7-95a2-48cf-9fd4-71ece265ce14)
 
-In the Summary, we see:
+In the Summary tab, we see:
 
-MessageID, which is a unique identifier of this email. Suppose if 2 emails with the same recipient(s), Subject and body were sent, you can differentiate them based on the MessageID
+* **MessageID**, which is a unique identifier of this email. _Suppose if 2 emails with the same recipient(s), Subject and body were sent, you can differentiate them based on the MessageID._
 
-From address, which will be visible in the client (like Outlook) and on which DKIM check will be done. 
+* **From address**, which will be visible in the client (like Outlook) and on which DKIM checks will be done. 
 
-In Received Headers, we see the different hops that the email took before reaching the server where the mailbox is hosted. The important information in this part is the 2nd row where we see Google server with egress IP 209.85.128.178 handing off the email to EOP. This IP from which EOP received the email is the Connecting IP (CIP) and this is the IP on which SPF checks will be done. 
+In Received Headers tab, we see the different hops that the email took before reaching the server where the mailbox is hosted. The important information in this part is the 2nd row where we see Google server with egress IP 209.85.128.178 handing off the email to EOP. This IP from which EOP received the email is the Connecting IP (CIP).
+
+* **Connecting IP (CIP)** is the IP on which SPF checks will be done. 
 
 
 ![image](https://github.com/user-attachments/assets/41cbfcb1-3ca9-4460-af97-6e8cea635467)
 
-The Forefront Anti-Spam Report Header as you can see has more information, but the most important among there are:
+The Forefront Anti-Spam Report Header tab as you can see has more information, but the most important among there are:
 
-SCL (SPAM Confidence level): It's a score that Exchange assigns to each incoming email to determine the likelihood that the message is spam.
+* SCL (SPAM Confidence level): It's a score that Exchange assigns to each incoming email to determine the likelihood that the message is spam.
 
-The SCL score ranges from -1 to 9:
+* The SCL score ranges from -1 to 9:
 > -1: Trusted email (e.g., from an internal sender or safe sender).
 
 > 0-1: Not likely to be spam.
@@ -51,7 +53,7 @@ The SCL score ranges from -1 to 9:
 
 > 7-9: Highly likely to be spam (blocked or quarantined).
 
-SFV (Spam filtering verdict): tells you why the email was marked as SPAM or not:
+* SFV (Spam filtering verdict): tells you why the email was marked as SPAM or not:
 
 > SFV:BLK Filtering was skipped and the message was blocked because it was sent from an address in a user's Blocked Senders list.
 
@@ -73,14 +75,14 @@ SFV (Spam filtering verdict): tells you why the email was marked as SPAM or not:
 
 > SRV:BULK The message was identified as bulk email by spam filtering and the bulk complaint level (BCL) threshold. When the MarkAsSpamBulkMail parameter is On (it's on by default), a bulk email message is marked as spam (SCL 6).
 
-IPV (IP Filter Verdict): Refers to the outcome of evaluating the reputation of the sender's IP address
+* IPV (IP Filter Verdict): Refers to the outcome of evaluating the reputation of the sender's IP address
 
 > IPV:CAL The message skipped spam filtering because the source IP address was in the IP Allow List. For more information, see Configure connection filtering.
 
 > IPV:NLI The IP address wasn't found on any IP reputation list.
 
 
-CAT (in Source Header field): The category of protection policy that's applied to the message:
+* CAT (in Source Header field): The category of protection policy that's applied to the message:
 
 > AMP: Anti-malware
 
