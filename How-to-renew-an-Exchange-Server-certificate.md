@@ -6,7 +6,8 @@ Renewing an Exchange certificate involves a few steps:
 - Download the New Certificate
 - Import the new certificate into Exchange
 - Bind the certificate to Exchange services (IIS, SMTP, etc.)
-- Re-Run HCW (for Hybrid) or maunally update the Send/Receive connectors
+- Export the certificate to be used on another Exchange Server(s)
+- Re-Run HCW (for Hybrid) or manually update the Send/Receive connectors
 - Remove the Old Certificate
 
 
@@ -93,6 +94,22 @@ Enable-ExchangeCertificate -Thumbprint <NewThumbprint> -Services IIS,SMTP
 ![image](https://github.com/user-attachments/assets/f66d6a06-4589-4ec4-be20-4252b5f18eb7)
 
 
+## Export the certificate
+
+* On the Exchange Server where you imported the certificate and completed the CSR, run:
+
+```
+$bincert = Export-ExchangeCertificate -Thumbprint D337A0CE4C49B88F0CDC9A52AE447904C075ADC2 -BinaryEncoded -Password (Get-Credential).password
+
+[System.IO.File]::WriteAllBytes('C:\temp\mycertificate.pfx', $bincert.FileData)
+```
+
+* Remember the password you put in the above command as it would be needed when you import the certificate on another server using:
+
+```
+Import-ExchangeCertificate -Server MS02 -FileData ([System.IO.File]::ReadAllBytes('\\FileServer01\Data\ExportedCert.pfx')) -Password (Get-Credential).password
+```
+
 ### Update the Send/Receive Connectors
 
 
@@ -163,4 +180,4 @@ otocolLoggingLevel verbose
 ![image](https://github.com/user-attachments/assets/1e5e2d93-417b-4b46-a5d7-fb3df23951dd)
 
 
-**REMEMBER to update the certificates on all the Exchange servers**
+**REMEMBER to update the certificates on all the Exchange servers as well as the Load Balancer**
