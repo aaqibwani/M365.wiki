@@ -44,3 +44,17 @@ Test-IRMConfiguration [-Sender <email address> -Recipient <email address>]
 
 ![image](https://github.com/user-attachments/assets/12e6a392-f2b9-4dfe-a107-71e869d11dd7)
 
+* If the test FAILS, disable and re-enable InternalLicensingEnabled 
+
+```
+Set-IRMConfiguration -InternalLicensingEnabled $false
+Set-IRMConfiguration -InternalLicensingEnabled $true
+```
+
+* If the LicensingLocation in the Get-IRMConfiguration is empty, run:
+
+```
+$location = (Get-AadrmConfiguration).LicensingExtranetDistributionPointUrl
+Set-IRMConfiguration -LicensingLocation $location
+```
+
