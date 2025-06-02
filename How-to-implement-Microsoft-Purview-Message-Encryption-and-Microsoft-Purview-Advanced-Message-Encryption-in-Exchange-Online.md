@@ -70,13 +70,44 @@ If you plan to use Advanced Message Encryption features, such as message expirat
 
 ## Manually applying Encryption using the default Encrypt-Only and Do Not Forward templates
 
-* Do Not Forward option. When the system applies this option to an email message, the email is encrypted. This process forces the recipients to authenticate. Recipients can't forward the message, print it, or copy from it.
+* Encrypt-only option. This option enables organizations to **encrypt data without other restrictions**. The recipients have all usage rights except Save As, Export and Full Control. This combination of usage rights means the recipients have no restrictions except that they can't remove the protection.
 
-* Encrypt-only option. This option enables organizations to encrypt data without other restrictions. The recipients have all usage rights except Save As, Export and Full Control. This combination of usage rights means the recipients have no restrictions except that they can't remove the protection.
+* Do Not Forward option. When the system applies this option to an email message, the email is encrypted. This process forces the recipients to authenticate. **Recipients can't forward the message, print it, or copy from it**.
+
+***
+
+
+### Encrypt
 
 ![Screenshot 2025-06-02 214629](https://github.com/user-attachments/assets/6f681e04-ee68-4feb-9398-6170cfdc4eb9)
 
 ![Screenshot 2025-06-02 215045](https://github.com/user-attachments/assets/c32e4015-cb64-4ee9-bc0b-410701670aa4)
 
 ![Screenshot 2025-06-02 215201](https://github.com/user-attachments/assets/4d471147-6dd8-4d3c-8f51-adb4ecf10423)
+
+***
+
+
+### Do Not Forward
+
+![image](https://github.com/user-attachments/assets/d238d1b0-fa29-4ec4-9d79-3d1744d6a398)
+
+![Screenshot 2025-06-03 001847](https://github.com/user-attachments/assets/d55115a3-3838-42a9-a3b7-ce843a2ae53a)
+
+![Screenshot 2025-06-03 002300](https://github.com/user-attachments/assets/f41e07db-b07c-48a8-b772-9ca5e4d13810)
+
+![Screenshot 2025-06-03 002429](https://github.com/user-attachments/assets/2d0a767b-f8ef-412d-b148-b933c80a6a77)
+
+![Screenshot 2025-06-03 002041](https://github.com/user-attachments/assets/669a2b91-1062-406c-9206-ea82ff0f3218)
+
+![image](https://github.com/user-attachments/assets/73b4f994-919a-48cc-bc71-ded7f12cf7d8)
+
+![image](https://github.com/user-attachments/assets/5eb4a590-e1d5-45e5-8557-793e024d0896)
+
+![Screenshot 2025-06-03 010334](https://github.com/user-attachments/assets/0c4447e6-643f-4140-bf42-d58472585a8d)
+
+
+* The attached document in both the case does not inherit the access rights and can be printed:
+
+![image](https://github.com/user-attachments/assets/376127bc-d772-42a5-8237-231fba673bdf)
 
