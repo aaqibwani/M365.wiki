@@ -74,7 +74,7 @@ If you plan to use Advanced Message Encryption features, such as message expirat
 
 * Encrypt-only option. This option enables organizations to encrypt data without other restrictions. The recipients have all usage rights except Save As, Export and Full Control. This combination of usage rights means the recipients have no restrictions except that they can't remove the protection.
 
-![Screenshot 2025-06-02 214629](https://github.com/user-attachments/assets/30d3081f-9f45-45c7-84aa-9d3970859c2a)
+![Screenshot 2025-06-02 214629](https://github.com/user-attachments/assets/6f681e04-ee68-4feb-9398-6170cfdc4eb9)
 
 ![Screenshot 2025-06-02 215045](https://github.com/user-attachments/assets/c32e4015-cb64-4ee9-bc0b-410701670aa4)
 
