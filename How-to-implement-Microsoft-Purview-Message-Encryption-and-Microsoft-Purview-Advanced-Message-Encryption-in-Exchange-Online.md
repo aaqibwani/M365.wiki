@@ -58,3 +58,25 @@ $location = (Get-AadrmConfiguration).LicensingExtranetDistributionPointUrl
 Set-IRMConfiguration -LicensingLocation $location
 ```
 
+## User Experience
+
+One of the key strengths of Purview Message Encryption is that it works across many platforms, including Outlook for desktop, mobile, and web. External recipients using Gmail, Yahoo, or other services can access encrypted messages through a secure web portal. They don't need to install special apps or sign in with a Microsoft 365 account.
+
+The reading experience varies depending on the client. Users in Outlook often see the message natively, while other recipients receive a wrapper message with a link to the secure portal. 
+
+You can customize the look and feel of encrypted messages by modifying the branding template used in the encrypted message portal. This helps ensure that external recipients know the message is legitimate and tied to your organization.
+
+If you plan to use Advanced Message Encryption features, such as message expiration or revocation, custom branding is required. This branding is what allows the portal wrapper to be applied consistently and trigger the desired behavior.
+
+## Manually applying Encryption using the default Encrypt-Only and Do Not Forward templates
+
+* Do Not Forward option. When the system applies this option to an email message, the email is encrypted. This process forces the recipients to authenticate. Recipients can't forward the message, print it, or copy from it.
+
+* Encrypt-only option. This option enables organizations to encrypt data without other restrictions. The recipients have all usage rights except Save As, Export and Full Control. This combination of usage rights means the recipients have no restrictions except that they can't remove the protection.
+
+![Screenshot 2025-06-02 214629](https://github.com/user-attachments/assets/30d3081f-9f45-45c7-84aa-9d3970859c2a)
+
+![Screenshot 2025-06-02 215045](https://github.com/user-attachments/assets/c32e4015-cb64-4ee9-bc0b-410701670aa4)
+
+![Screenshot 2025-06-02 215201](https://github.com/user-attachments/assets/4d471147-6dd8-4d3c-8f51-adb4ecf10423)
+
