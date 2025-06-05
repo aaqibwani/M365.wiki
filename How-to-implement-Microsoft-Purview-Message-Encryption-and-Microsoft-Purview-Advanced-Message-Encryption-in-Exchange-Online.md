@@ -44,18 +44,13 @@ Test-IRMConfiguration [-Sender <email address> -Recipient <email address>]
 
 ![image](https://github.com/user-attachments/assets/12e6a392-f2b9-4dfe-a107-71e869d11dd7)
 
-* If the test FAILS, disable and re-enable InternalLicensingEnabled 
+* If the test FAILS, disable with an error message Failed to acquire RMS templates, run:
 
 ```
-Set-IRMConfiguration -InternalLicensingEnabled $false
+$RMSConfig = Get-AipServiceConfiguration
+$LicenseUri = $RMSConfig.LicensingIntranetDistributionPointUrl
+Set-IRMConfiguration -LicensingLocation $LicenseUri
 Set-IRMConfiguration -InternalLicensingEnabled $true
-```
-
-* If the LicensingLocation in the Get-IRMConfiguration is empty, run:
-
-```
-$location = (Get-AadrmConfiguration).LicensingExtranetDistributionPointUrl
-Set-IRMConfiguration -LicensingLocation $location
 ```
 
 ## User Experience
@@ -110,4 +105,70 @@ If you plan to use Advanced Message Encryption features, such as message expirat
 * The attached document in both the case does not inherit the access rights and can be printed:
 
 ![image](https://github.com/user-attachments/assets/376127bc-d772-42a5-8237-231fba673bdf)
+
+## Define mail flow rules to automatically encrypt email messages
+
+You can create mail flow rules to protect email messages you send and receive. For example, you can:
+
+* Set up rules to encrypt outgoing email messages.
+* Remove encryption from encrypted messages coming from inside your organization.
+* Remove encryption from replies to encrypted messages sent from your organization.
+* You can't encrypt inbound mail from senders outside your organization.
+
+### Set up rules to encrypt outgoing email messages:
+
+* Go to EAC > Mail Flow > Rules > Add a new rule > Create a new rule
+* Define the conditions when to apply encryption. Example, I have set the condition to encrypt the emails sent from the members of the 'Finance' group
+* Under '**Do the Following**' select '**Modify the Message Security**' and then select '**Apply Office 365 Message Encrption and rights protection**'
+* Then select the RMS template you want to apply. In this case, I will be applying the 'Encrypt' template
+* Click Next and Create. The rule will be disbaled by default, make sure to Enable it. 
+
+![image](https://github.com/user-attachments/assets/f7136451-1ec1-42e9-843d-d17c57e15ff5)
+
+![image](https://github.com/user-attachments/assets/32ae44df-2b29-4c36-beba-542a1cfce41c)
+
+### Validating the mail flow rule
+
+* Sending the email without encryption to Gmail:
+
+![image](https://github.com/user-attachments/assets/69b1b7cb-eb06-4ce5-a16e-0446942e5296)
+
+![image](https://github.com/user-attachments/assets/2ab6b1d1-0c28-4894-ae58-c0ebdd636ae9)
+
+* Performing the message trace to verify the rule was applied:
+
+![image](https://github.com/user-attachments/assets/ca151bea-25ab-416a-a06b-a0488b668b90)
+
+* And as expected, received the email as encypted in Gmail:
+
+![image](https://github.com/user-attachments/assets/691bcf90-a4f6-4590-84a2-d28d888d5e00)
+
+## Cutomizing the default branding template:
+
+You can apply your company branding to customize the look of your organization's email messages and the encryption portal. To do so, you must first apply Global Administrator permissions to your Microsoft 365 account before you can get started. Once you have these permissions, you can customize the follwing parts of encrypted email messages:
+
+* Introductory text.
+* Disclaimer text.
+* URL for Your organization's privacy statement.
+* Text in the message encryption portal.
+* Logo that appears in the email message and encryption portal, or whether to use a logo at all.
+* Background color in the email message and encryption portal.
+
+![image](https://github.com/user-attachments/assets/b32d503c-ea39-4393-b089-6ca0ab237139)
+
+* Let us cutomize our branding template:
+
+```
+Set-OMEConfiguration -Identity "OME Configuration" -DisclaimerText "This message is the property of IdiotBox Ltd." -PortalText "IdiotBox Secure Portal" -BackgroundColor "#096B18" -Image ([System.IO.File]::ReadAllBytes('C:\Users\aaqib\OneDrive\Pictures\download.png')) -IntroductionText "sent you a secure message." -ReadButtonText "Click to Read" -EmailText "Encrypted message from IdiotBox secure messaging system" -PrivacyStatementURL "https://idiotbox.in/privacystatement.html" 
+```
+
+![image](https://github.com/user-attachments/assets/fc619192-c5fd-44e6-8815-a604c795bd32)
+
+![image](https://github.com/user-attachments/assets/74510d69-c22a-44fe-942f-26ec6373399c)
+
+
+
+
+
+
 
