@@ -2,7 +2,7 @@ Microsoft Purview Message Encryption is an intuitive service that enables email 
 
 Microsoft Purview Advanced Message Encryption provides organizations with greater control. It can be used to create multiple templates for encrypted emails originating from within the organization. These templates can be used to control parts of the end-user experience.
 
-## Configure Microsoft Purview Message Encryption
+# Configure Microsoft Purview Message Encryption
 
 *  Check if Azure RMS is enabled using AIP PowerShell:
 
@@ -169,7 +169,52 @@ Set-OMEConfiguration -Identity "OME Configuration" -DisclaimerText "This message
 ![Untitled](https://github.com/user-attachments/assets/af6c9d17-48dc-4ce6-8a96-89e18a8f3213)
 
 
+# Configure Microsoft Purview Advanced Message Encryption
 
+Microsoft Purview Advanced Message Encryption provides additional protection and control for email messages sent to external recipients. The key features in Microsoft Purview Advanced Message Encryption include:
 
+* Create multiple branding templates.
+* Revoke encrypted email.
+* Set an expiration date for encrypted email.
+* Monitor encrypted message activity
 
+The following subscriptions include Microsoft Purview Advanced Message Encryption:
 
+* Microsoft 365 Enterprise E5
+* Office 365 E5
+* Microsoft 365 E5 (Nonprofit Staff Pricing)
+* Office 365 Enterprise E5 (Nonprofit Staff Pricing)
+* Office 365 Education A5
+
+If your organization has a subscription that doesn't include Microsoft Purview Advanced Message Encryption, you can purchase it with one of the following add-on's:
+
+* Microsoft 365 E5 Compliance SKU add-on for Microsoft 365 E3
+* Microsoft 365 E3 (Nonprofit Staff Pricing)
+* Office 365 Advanced Compliance SKU add-on for Microsoft 365 E3, Microsoft 365 E3 (Nonprofit Staff Pricing), Office 365 SKUs,
+* Microsoft 365 E5/A5 Information Protection and Governance SKU add-on for Microsoft 365 A3/E3
+
+## Create multiple branding templates
+
+Microsoft Purview Advanced Message Encryption doesn't limit you to a single branding template. Instead, you can create and use multiple branding templates.
+
+Let's create a new OME template that we will use for Finance users, disable the social sign in and set the expiry as 7 days. 
+
+```
+New-OMEConfiguration -Identity "Finance Template" -DisclaimerText "This message is the property of IdiotBox Ltd. Finanace Department" -PortalText "IdiotBox Finance" -BackgroundColor "#096B18" -Image ([System.IO.File]::ReadAllBytes('C:\Users\aaqib\OneDrive\Pictures\download.png')) -IntroductionText "sent you a secure message." -ReadButtonText "Click to Read" -EmailText "Encrypted message from IdiotBox financing secure messaging system" -PrivacyStatementURL "https://idiotbox.in/privacystatement.html" -SocialIdSignIn $false -ExternalMailExpiryInDays 7 
+```
+
+![image](https://github.com/user-attachments/assets/1715391a-2eb4-433e-98c0-8b4f3bfca4ab)
+
+### Set up rule to apply the custom branding template:
+
+I will modify the rule created in the previous step and add the new custom branding template 'Finance template':
+
+IMPORTANT: To use the custom branding template, it is required to use the condition "Sender is in Organization" in addition to other conditions as required. To ensure that the rule encrypts the email either have another rule with higher priority or add the condition like below:
+
+The additions I made to the above rule are highlighted:
+
+![image](https://github.com/user-attachments/assets/c5e15e68-0b32-4e34-a944-a6a537247e5c)
+
+Now when I send the email from a user who is part of the Finance group, this is what the receipint will see. Notice the Expiry and changes the the branding:
+
+![image](https://github.com/user-attachments/assets/1851d9ab-f955-473c-b727-5d48dd02a010)
