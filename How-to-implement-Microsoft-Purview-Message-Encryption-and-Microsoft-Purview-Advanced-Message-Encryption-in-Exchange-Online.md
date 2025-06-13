@@ -218,3 +218,38 @@ The additions I made to the above rule are highlighted:
 Now when I send the email from a user who is part of the Finance group, this is what the receipint will see. Notice the Expiry and changes the the branding:
 
 ![image](https://github.com/user-attachments/assets/1851d9ab-f955-473c-b727-5d48dd02a010)
+
+And since I disabled social sign in on this template, I only get an option to authenticate using an OTP:
+
+![image](https://github.com/user-attachments/assets/e8374200-f892-42aa-9ca7-b64c7822fa36)
+
+![image](https://github.com/user-attachments/assets/0a9d7c9b-f98d-44ce-ab4c-c0233cf0fc99)
+
+![image](https://github.com/user-attachments/assets/f746514e-747e-4300-ba9b-2930d72bf1cd)
+
+### Revoke the encrypted email:
+
+You can only revoke messages that users receive through the message encryption portal. In other words, email that has a custom branding template applied.
+
+Let's assume a message was encrypted using Microsoft Purview Advanced Message Encryption. Either a Microsoft 365 administrator or the sender of the message can revoke the message under certain conditions:
+
+* Microsoft 365 administrators can revoke messages using PowerShell.
+* The sender can revoke a message if they sent it directly from Outlook on the web.
+* Administrators and message senders can revoke encrypted emails if the recipient received a link-based, branded encrypted email. If the recipient received a native inline experience in a supported Outlook client, then they can't revoke the message.
+
+Connect to EXO PowerShell and run:
+
+```
+Get-OMEMessageStatus -MessageId "<message id>" | ft -a  Subject, IsRevocable
+```
+
+If the IsRevocable field is True, you can revoke the access to the encrypted email:
+
+```
+Set-OMEMessageRevocation -Revoke $true -MessageId "<messageId>"
+Get-OMEMessageStatus -MessageId "<messageId>" | ft -a  Subject, Revoked
+```
+
+![image](https://github.com/user-attachments/assets/2d8b530b-ee80-410e-a745-ff30058acc7a)
+
+
