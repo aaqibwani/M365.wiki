@@ -149,12 +149,34 @@ ClientSecret: The value we copied when creating the client secret (not the Secre
 
 ## Create an Application Access Policy in Exchange Online
 
-Since the application uses application permissions, it can pratically send emails as any user in the organization which is not a suitable scenario in terms of privacy and security. Hence, to limit the app’s ability to send email from only specific mailboxes, you can create an application access policy in Exchange Online:
+An Application Access Policy in Exchange Online is used to restrict what mailboxes an app can access when it's granted application permissions (i.e., it runs without a signed-in user). Without this policy, an app with permissions like Mail.Read could potentially access every mailbox in your tenant or Mail.Send could potentially Send As any mailbox which is a big no-no for security and compliance.
 
-* 
+Hence, to limit the app’s ability to send email from only specific mailboxes, you can create an application access policy in Exchange Online:
 
+* Connect to EXO PowerShell
 
+```
+Connect-ExchangeOnline
+```
 
+* Create the Application Policy
+
+```
+New-ApplicationAccessPolicy -AppId "your-app-client-id" -PolicyScopeGroupId "group@yourdomain.com" -AccessRight RestrictAccess -Description "Restrict app to specific mailboxes"
+```
+_Use a user mailbox or a mail-enabled security group in PolicyScopeGroupId. For Shared mailboxes, add the Shared mailbox to a mail-enabled security group and use the group in PolicyScopeGroupId._
+
+* Test the Application Policy
+
+Once the application policy is created, verify that access is granted only to the scoped users.
+
+```
+Test-ApplicationAccessPolicy -AppId <APP ID or Client ID> -Identity <email address>
+```
+
+![Screenshot 2025-06-18 235126](https://github.com/user-attachments/assets/f26be77b-8f3c-44a4-9e64-7c58e7507d5e)
+
+![image](https://github.com/user-attachments/assets/d5811be4-b6ca-4a26-8f11-3a4599ddbd2c)
 
 
 
