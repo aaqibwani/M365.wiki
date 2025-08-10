@@ -1,3 +1,5 @@
+# Under Construction ...
+
 Before diving into restoration, it's essential to understand how Exchange Online handles mailbox deletion:
 
 * Soft-Deleted Mailbox: When a user's account is deleted from M365 (cloud only) or AD (on-premises synced), their mailbox enters a 30-day "soft-deleted" state. It's recoverable and can be reconnected to the original or a new user during this period.
