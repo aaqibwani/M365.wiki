@@ -15,7 +15,7 @@ A Shared Channel in Microsoft Teams is a special type of channel that allows you
 <img width="1000" height="400" alt="image" src="https://github.com/user-attachments/assets/0f995744-a1aa-4147-a5e3-d4ca16aaef30" />
 
 
-* Teams Policy applied to the user(s) should enable the creation of Shared channels:
+* Teams Policy applied to the user(s) should enable the creation of Shared channels. This could either be the Global policy or a custom policy:
 
 <img width="1200" height="500" alt="image" src="https://github.com/user-attachments/assets/95bb7370-b847-4811-ab4d-41ebcd67fe24" />
 
@@ -92,4 +92,20 @@ To configure outbound settings for an organization
 
 <img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/e5ce19fe-f185-4bd2-bfef-27f8126bdbfb" />
 
+## Create a Shared Channel
+
+To create a Shared Channel, you need to be the Team owner. Follow the below steps:
+
+* Under Teams, click on the 2 dots (...) next to the Team in which you want to create the Shared Channel, select Add Channel
+* Provide a name and select the Channel Type as Shared Channel
+* Invite the internal and external users from the domain added in B2B collaboration
+* The Shared Channel will be created and will be visible for the external users under Teams without switching the Tenant
+
+<img width="786" height="577" alt="image" src="https://github.com/user-attachments/assets/3de43e66-34a6-47bd-b71a-321beb3c0212" />
+
+<img width="832" height="792" alt="image" src="https://github.com/user-attachments/assets/272d5a58-a550-485b-9e27-86a9bfe96850" />
+
+<img width="760" height="557" alt="image" src="https://github.com/user-attachments/assets/1ae8f871-c736-4ab6-a170-c2b9fcf2f9ad" />
+
+<img width="628" height="583" alt="image" src="https://github.com/user-attachments/assets/fe91c4e5-24d9-4f1d-ad34-26bd1cd1b135" />
 
