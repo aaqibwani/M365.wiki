@@ -32,9 +32,9 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 3. Create the group. Don't add any roles, members or owners.
 4. Open the Group > Select "Privileged Identity Management" and choose "Enable PIM for this group"
 
-<img width="1332" height="911" alt="image" src="https://github.com/user-attachments/assets/fbb4af98-5e3b-40c7-9d88-91359bbde00b" />
+<img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/fbb4af98-5e3b-40c7-9d88-91359bbde00b" />
 
-<img width="1347" height="837" alt="image" src="https://github.com/user-attachments/assets/42e750e4-94d4-4148-8182-c8c39359294d" />
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/42e750e4-94d4-4148-8182-c8c39359294d" />
 
 ### Assign the Exchange Entra Role
 
@@ -42,11 +42,11 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 2. Select the "Exchange Admin" role
 3. Set the assignment type and select Assign
 
-<img width="1042" height="596" alt="image" src="https://github.com/user-attachments/assets/2ea56bfb-a2a2-4d48-af05-c509a5afa2c4" />
+<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/2ea56bfb-a2a2-4d48-af05-c509a5afa2c4" />
 
-<img width="746" height="858" alt="image" src="https://github.com/user-attachments/assets/1558c128-b482-4fec-a3a2-f8f0713f720f" />
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/1558c128-b482-4fec-a3a2-f8f0713f720f" />
 
-<img width="749" height="784" alt="image" src="https://github.com/user-attachments/assets/6a3e1529-49fb-4671-967d-89ae2aa0dda4" />
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/6a3e1529-49fb-4671-967d-89ae2aa0dda4" />
 
 
 ### Create and assign the "Search & Purge" Defender role
@@ -59,11 +59,11 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 
 
 
-<img width="1075" height="882" alt="image" src="https://github.com/user-attachments/assets/79caa5d3-add2-4cd0-af6f-967c41d6f285" />
+<img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/79caa5d3-add2-4cd0-af6f-967c41d6f285" />
 
-<img width="1530" height="820" alt="image" src="https://github.com/user-attachments/assets/129954c3-1b99-4072-92fe-3105181b2f95" />
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/129954c3-1b99-4072-92fe-3105181b2f95" />
 
-<img width="1396" height="811" alt="image" src="https://github.com/user-attachments/assets/d89b5e55-7e08-478f-bec6-9f5db760a8f1" />
+<img width="900" height="550" alt="image" src="https://github.com/user-attachments/assets/d89b5e55-7e08-478f-bec6-9f5db760a8f1" />
 
 
 ### Assign Eligible membership to the Entra Role
@@ -74,11 +74,11 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 4. To configure activation duration or approval workflow, go to "Privileged Identity Management" > Settings > Member. For this tutorial, we are going with the defaults. 
 
 
-<img width="1332" height="823" alt="image" src="https://github.com/user-attachments/assets/d1ce8152-ff1e-49db-b857-540526469048" />
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/d1ce8152-ff1e-49db-b857-540526469048" />
 
-<img width="1536" height="870" alt="image" src="https://github.com/user-attachments/assets/90667964-fa58-4096-b988-2b163d590b9f" />
+<img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/90667964-fa58-4096-b988-2b163d590b9f" />
 
-<img width="822" height="686" alt="image" src="https://github.com/user-attachments/assets/1ebb0ec5-06af-47e6-afaa-8ad1996177e4" />
+<img width="550" height="400" alt="image" src="https://github.com/user-attachments/assets/1ebb0ec5-06af-47e6-afaa-8ad1996177e4" />
 
 
 
