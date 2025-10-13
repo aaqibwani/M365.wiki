@@ -48,6 +48,9 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/6a3e1529-49fb-4671-967d-89ae2aa0dda4" />
 
+<img width="799" height="868" alt="image" src="https://github.com/user-attachments/assets/13ae850f-139e-4b8e-b43d-5af2fb4a328b" />
+
+
 
 ### Create and assign the "Search & Purge" Defender role
 
@@ -79,6 +82,34 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 <img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/90667964-fa58-4096-b988-2b163d590b9f" />
 
 <img width="550" height="400" alt="image" src="https://github.com/user-attachments/assets/1ebb0ec5-06af-47e6-afaa-8ad1996177e4" />
+
+
+### Activating the PIM role as a User
+
+1. Go to portal.azure.com > Privileged Identity Management
+2. Under Tasks > My Roles
+3. Under Activate > Groups
+4. You will see the Group listed > click Activate 
+5. Provide a justification and click Activate
+
+<img width="1897" height="600" alt="image" src="https://github.com/user-attachments/assets/1a379d25-632e-4497-9ce4-97ed5dbf8c0e" />
+
+<img width="710" height="923" alt="image" src="https://github.com/user-attachments/assets/4b4f4688-fc7e-4f29-b680-8ed97de4c6c7" />
+
+
+### Validation
+
+
+##### Behavior before activating the PIM role:
+
+<img width="1283" height="781" alt="image" src="https://github.com/user-attachments/assets/f0e9c913-9ede-416e-8311-b45513030877" />
+
+<img width="1141" height="775" alt="image" src="https://github.com/user-attachments/assets/bcd2becf-c1c0-4a96-bc1d-4325e9434445" />
+
+<img width="1203" height="815" alt="image" src="https://github.com/user-attachments/assets/72dc9701-8d1d-4db2-9a63-4df0f54edc34" />
+
+
+##### Behavior after activating the PIM role:
 
 
 
