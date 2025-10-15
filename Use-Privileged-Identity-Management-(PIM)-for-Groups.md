@@ -22,8 +22,8 @@ Privileged Identity Management (PIM) for Groups is a feature in Microsoft Entra 
 
 Here let's take an example of an Exchange Engineer who needs the Exchange Admin role and also needs the ability to Hard/Soft delete emails using Defender. As such, the Exchange engineer needs to have:
 
-* The Exchange Admin Entra role
-* The Search & Purge role from Defender 
+* The Exchange Admin Entra role (Using PIM for Entra)
+* The Search & Purge role from Defender (Using PIM for Groups)
 
 ### Create a group 
 
@@ -38,18 +38,18 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 
 ### Assign the Exchange Entra Role
 
-1. Go to "Assigned Roles" > "Eligible Assignments" > "Add Assignment"
-2. Select the "Exchange Admin" role
+1. Assign the Exchange Administrator PIM role to the user either as Eligible or Permanent. 
+2. Go to the User > Assigned Roles > Add Assignments > Select the Role "Exchange Administrator" 
 3. Set the assignment type and select Assign
 
-<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/2ea56bfb-a2a2-4d48-af05-c509a5afa2c4" />
+<img width="1200" height="550" alt="image" src="https://github.com/user-attachments/assets/a435467f-90d0-4397-9e58-c16c58eb0acb" />
 
-<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/1558c128-b482-4fec-a3a2-f8f0713f720f" />
+<img width="600" height="700" alt="image" src="https://github.com/user-attachments/assets/7065e381-bd0f-4a1d-bd06-aaefc23424b6" />
 
-<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/6a3e1529-49fb-4671-967d-89ae2aa0dda4" />
+<img width="500" height="700" alt="image" src="https://github.com/user-attachments/assets/ff34d1d9-88fd-47f2-b6d0-be738a41e946" />
 
-<img width="799" height="868" alt="image" src="https://github.com/user-attachments/assets/13ae850f-139e-4b8e-b43d-5af2fb4a328b" />
 
+Note: You should not make active assignment of a group to a role and assign users to be eligible to group membership, as it may take significant time to have all permissions of the role activated and ready to use. To avoid activation delays, use [PIM for Microsoft Entra roles](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user) instead of PIM for Groups to provide just-in-time access to SharePoint, Exchange, or Microsoft Purview compliance portal. For more information, see [Error when accessing SharePoint or OneDrive after role activation in PIM](https://learn.microsoft.com/en-us/sharepoint/troubleshoot/administration/access-denied-to-pim-user-accounts).
 
 
 ### Create and assign the "Search & Purge" Defender role
@@ -60,6 +60,7 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 4. Under Assignments > Add Assignment. Under Employees > select the "Exchange L3" group created in Entra
 5. Click Next and Submit
 
+Important: Ensure that the "Defender for Office 365" workload is activated as part of Unified RBAC. 
 
 
 <img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/79caa5d3-add2-4cd0-af6f-967c41d6f285" />
@@ -67,6 +68,8 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 <img width="1200" height="700" alt="image" src="https://github.com/user-attachments/assets/129954c3-1b99-4072-92fe-3105181b2f95" />
 
 <img width="900" height="550" alt="image" src="https://github.com/user-attachments/assets/d89b5e55-7e08-478f-bec6-9f5db760a8f1" />
+
+<img width="500" height="600" alt="image" src="https://github.com/user-attachments/assets/ba3178d2-8d91-4511-88ff-6b7554d19311" />
 
 
 ### Assign Eligible membership to the Entra Role
@@ -92,24 +95,20 @@ Here let's take an example of an Exchange Engineer who needs the Exchange Admin 
 4. You will see the Group listed > click Activate 
 5. Provide a justification and click Activate
 
-<img width="1897" height="600" alt="image" src="https://github.com/user-attachments/assets/1a379d25-632e-4497-9ce4-97ed5dbf8c0e" />
+<img width="1600" height="500" alt="image" src="https://github.com/user-attachments/assets/1a379d25-632e-4497-9ce4-97ed5dbf8c0e" />
 
-<img width="710" height="923" alt="image" src="https://github.com/user-attachments/assets/4b4f4688-fc7e-4f29-b680-8ed97de4c6c7" />
+<img width="500" height="700" alt="image" src="https://github.com/user-attachments/assets/4b4f4688-fc7e-4f29-b680-8ed97de4c6c7" />
 
 
 ### Validation
 
 
-##### Behavior before activating the PIM role:
+* Behavior with Exchange Admin role but without PIM for Group:
 
-<img width="1283" height="781" alt="image" src="https://github.com/user-attachments/assets/f0e9c913-9ede-416e-8311-b45513030877" />
-
-<img width="1141" height="775" alt="image" src="https://github.com/user-attachments/assets/bcd2becf-c1c0-4a96-bc1d-4325e9434445" />
-
-<img width="1203" height="815" alt="image" src="https://github.com/user-attachments/assets/72dc9701-8d1d-4db2-9a63-4df0f54edc34" />
+<img width="1600" height="600" alt="Screenshot 2025-10-14 172540" src="https://github.com/user-attachments/assets/44a4c5ed-57db-4387-8f74-652055fb7a4c" />
 
 
-##### Behavior after activating the PIM role:
+* Behavior with Exchange Admin role AND with PIM for Group:
 
-
+<img width="1600" height="600" alt="Screenshot 2025-10-15 180844" src="https://github.com/user-attachments/assets/18b106cc-3e6b-4ecf-8991-702f1b125235" />
 
