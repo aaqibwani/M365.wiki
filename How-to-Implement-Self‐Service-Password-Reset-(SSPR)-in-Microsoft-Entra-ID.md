@@ -73,6 +73,8 @@ When users need to unlock their account or reset their password, they're prompte
 As you can see, I have **Authenticator**, **SMS** and **Email OTP** enabled for all users, hence the user if enabled for SSPR will be able to use these methods to reset his password. 
 
 Note: Avoid security questions unless absolutely required. Security questions for now can only be enabled for SSPR from Password Reset > Authentication Methods and not from the converged authentication methods policy. 
+A strong, two-method authentication policy is always applied to accounts with an administrator role, regardless of your configuration for other users.
+The security-question method isn't available to accounts associated with an administrator role.
 
 * _Behavior when SSPR is successfully enabled:_
 
@@ -121,14 +123,13 @@ To keep users informed about account activity, you can set up Microsoft Entra ID
 
 ## Step 6: Customize User Experience
 
-You can:
+If users need more help with the SSPR process, you can customize the "Contact your administrator" link. The user can select this link in the SSPR registration process and when they unlock their account or resets their password. 
 
-* Add **helpdesk contact**
-* Customize **branding**
-* Provide **SSPR help links**
+* Go to **Password Reset** > **Customization**
+* Turn On **Customize helpdesk link**
+* Provide a link to an article or form or an email address
 
-Reset portal: [https://passwordreset.microsoftonline.com](https://passwordreset.microsoftonline.com)
-
+<img width="1482" height="760" alt="image" src="https://github.com/user-attachments/assets/119dc8e5-dcc0-4a72-9256-1f02e3031dce" />
 
 
 ---
@@ -150,18 +151,6 @@ If users exist in **on-prem AD**, enable password writeback.
 Path:
 
 * Azure AD Connect → Customize → Enable **Password Writeback**
-
----
-
-## Step 8: Test the Configuration
-
-Always test before rollout:
-
-1. Use a test user
-2. Forget password
-3. Reset via portal
-4. Confirm sign-in works
-5. (Hybrid) Confirm AD password updated
 
 ---
 
