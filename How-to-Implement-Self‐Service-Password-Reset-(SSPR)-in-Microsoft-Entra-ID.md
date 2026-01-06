@@ -16,7 +16,7 @@ When SSPR is enabled:
 * Password is updated in Entra ID (Cloud only), and password is written back to on-prem Active Directory (in case of hybrid and when password writeback is enabled).
 
 
-## Prerequisites for Enabling SSPR
+## Step 1: Prerequisites for Enabling SSPR
 
 ### 1. Licensing Requirements
 
@@ -40,7 +40,7 @@ Before users can reset passwords, they must register:
 Note: You can **force registration** (recommended).
 
 
-## How to Enable SSPR
+## Step 2: Enable SSPR
 
 
 1. Go to **[https://entra.microsoft.com](https://entra.microsoft.com)**
@@ -74,11 +74,19 @@ As you can see, I have **Authenticator**, **SMS** and **Email OTP** enabled for 
 
 Note: Avoid security questions unless absolutely required. Security questions for now can only be enabled for SSPR from Password Reset > Authentication Methods and not from the converged authentication methods policy. 
 
+* _Behavior when SSPR is successfully enabled:_
 
-<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/db1082e8-bd11-4644-9ca0-a4f8d00ee82b" />
+<img width="500" height="400" alt="Screenshot 2026-01-06 154249" src="https://github.com/user-attachments/assets/57f1f882-5219-4cbf-8895-60b54cd33d23" />
+<img width="500" height="400" alt="Screenshot 2026-01-06 154314" src="https://github.com/user-attachments/assets/47c37e50-932e-47e8-aa30-3f317d7c9fc7" />
+<img width="500" height="400" alt="Screenshot 2026-01-06 154338" src="https://github.com/user-attachments/assets/4876b221-dbd9-497a-a20d-816590f59f58" />
+<img width="500" height="400" alt="Screenshot 2026-01-06 154400" src="https://github.com/user-attachments/assets/6595adfd-48a1-4c7f-96e5-349881bb1f26" />
+<img width="500" height="400" alt="Screenshot 2026-01-06 154423" src="https://github.com/user-attachments/assets/34ab16f5-9d27-485a-a454-60be65e40f60" />
+<img width="500" height="400" alt="Screenshot 2026-01-06 154432" src="https://github.com/user-attachments/assets/ddec1036-3dd6-4654-b5e3-41c80ae94ae1" />
 
 
-Important: If you have setup the number of required methods for SSPR to 2 and the user has not registered for another authentication method, he will be unable to reset his password (see below). This can be avoided by requiring the users to register when signing in using the **Registration** policy under Password reset.
+Important: If you have setup the number of required methods for SSPR to 2 and the user has not registered for another authentication method, he will be unable to reset his password (see below). This can be avoided by requiring the users to register when signing in using the **Registration** policy under Password reset or an admin can manually add authentication information for the user.
+
+* _Behavior when user does not have the required authentication methods registered:_
 
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/a3ba77d0-cbfd-4b80-ae36-720dfe0f91bf" />
 
@@ -87,28 +95,45 @@ Important: If you have setup the number of required methods for SSPR to 2 and th
 
 Force users to register authentication info.
 
-Recommended:
+* Navigate to Password Reset > Registration
+* Enable **Require registration at sign-in**
+* Set the value for **Number of days before users are asked to re-confirm their authentication information**
 
-* ✅ Require registration at sign-in
-* ⏱ Registration reminder: **7–14 days**
-* ⏳ Reconfirm info every **180 days**
+This designates the time period before registered users are prompted to re-confirm their existing authentication information is still valid, up to a maximum of 730 days. If set to 0 days, registered users will never be prompted to re-confirm their existing authentication information **180 days**
 
-This ensures users are always ready to reset passwords.
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/10bf3dc3-8764-423e-9733-f3d3dcc0dee8" />
 
 ---
 
 ## Step 5: Enable Notifications
 
-Enable alerts for:
+To keep users informed about account activity, you can set up Microsoft Entra ID to send email notifications when an SSPR event happens. This helps detect **unauthorized activity**.
 
-* Users when password is reset
-* Admins when admin passwords are reset
+* Go to Password Reset > Notifications
+* Turn ON --> **Notify users on password resets?** _to let users receive an email to their primary and alternate email addresses notifying them when their own password has been reset via the Self-Service Password Reset portal_
+* Turn ON --> **Notify all admins when other admins reset their password?** _to let global administrators receive an email to their primary email address when other administrators reset their own passwords via the Self-Service Password Reset Portal_
 
-This helps detect **unauthorized activity**.
+<img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/0a3ffdad-bbd5-468d-9dab-bff82ab9e68c" />
+
+<img width="750" height="500" alt="image" src="https://github.com/user-attachments/assets/0a7443ad-865f-441d-9f94-3ae1ab1eb2a9" />
 
 ---
 
-## Step 6: Enable Password Writeback (Hybrid Only)
+## Step 6: Customize User Experience
+
+You can:
+
+* Add **helpdesk contact**
+* Customize **branding**
+* Provide **SSPR help links**
+
+Reset portal: [https://passwordreset.microsoftonline.com](https://passwordreset.microsoftonline.com)
+
+
+
+---
+
+## Step 7: Enable Password Writeback (Hybrid Only)
 
 If users exist in **on-prem AD**, enable password writeback.
 
@@ -125,19 +150,6 @@ If users exist in **on-prem AD**, enable password writeback.
 Path:
 
 * Azure AD Connect → Customize → Enable **Password Writeback**
-
----
-
-## Step 7: Customize User Experience
-
-You can:
-
-* Add **helpdesk contact**
-* Customize **branding**
-* Provide **SSPR help links**
-
-Reset portal:
-👉 [https://passwordreset.microsoftonline.com](https://passwordreset.microsoftonline.com)
 
 ---
 
@@ -199,14 +211,3 @@ Monitor:
 ✔ Pair with MFA and Conditional Access
 ✔ Educate users with screenshots or short guides
 
----
-
-## Final Thoughts
-
-SSPR significantly:
-
-* Reduces helpdesk workload
-* Improves user experience
-* Strengthens security when configured correctly
-
-When combined with **MFA**, **Conditional Access**, and **monitoring**, SSPR becomes a **secure, enterprise-ready solution**.
