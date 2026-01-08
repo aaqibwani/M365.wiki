@@ -103,7 +103,7 @@ Force users to register authentication info.
 
 This designates the time period before registered users are prompted to re-confirm their existing authentication information is still valid, up to a maximum of 730 days. If set to 0 days, registered users will never be prompted to re-confirm their existing authentication information **180 days**
 
-<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/10bf3dc3-8764-423e-9733-f3d3dcc0dee8" />
+<img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/10bf3dc3-8764-423e-9733-f3d3dcc0dee8" />
 
 ---
 
@@ -117,7 +117,7 @@ To keep users informed about account activity, you can set up Microsoft Entra ID
 
 <img width="900" height="600" alt="image" src="https://github.com/user-attachments/assets/0a3ffdad-bbd5-468d-9dab-bff82ab9e68c" />
 
-<img width="750" height="500" alt="image" src="https://github.com/user-attachments/assets/0a7443ad-865f-441d-9f94-3ae1ab1eb2a9" />
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/0a7443ad-865f-441d-9f94-3ae1ab1eb2a9" />
 
 ---
 
@@ -129,32 +129,53 @@ If users need more help with the SSPR process, you can customize the "Contact yo
 * Turn On **Customize helpdesk link**
 * Provide a link to an article or form or an email address
 
-<img width="1482" height="760" alt="image" src="https://github.com/user-attachments/assets/119dc8e5-dcc0-4a72-9256-1f02e3031dce" />
+<img width="900" height="500" alt="image" src="https://github.com/user-attachments/assets/119dc8e5-dcc0-4a72-9256-1f02e3031dce" />
 
 
 ---
 
-## Step 7: Enable Password Writeback (Hybrid Only)
+## Step 7: Enable Password Writeback for SSPR (Hybrid Only)
 
-If users exist in **on-prem AD**, enable password writeback.
+If users exist in **on-prem AD**, you will need to enable password writeback to keep the passwords in sync. Depending upon whether you are using Entra Cloud Sync or Entra Connect, you will follow either of the below steps:
 
-![Image](https://docs.microsoft.com/en-us/azure/active-directory/authentication/media/howto-sspr-deployment/solutions-architecture.png)
+### Option 1: When Using Entra Connect Sync
 
-![Image](https://oxfordcomputertraining.com/wp-content/uploads/what-is-password-writeback-1024x545.png)
+To enable SSPR writeback, first enable the writeback option in Microsoft Entra Connect. From your Microsoft Entra Connect server, complete the following steps:
 
-### Requirements:
+* Login to the server where Entra Connect is installed and run the Entra Connect configuration wizard.
+* Select Configure > Customize synchronization options, and then select Next.
+* Authenticate using atleast a Hybrid Administrator credential 
+* On the Connect directories and Domain/OU filtering pages, select Next.
+* On the Optional features page, select the box next to Password writeback and select Next.
+* On the Directory extensions page, select Next.
+* On the Ready to configure page, select Configure and wait for the process to finish > Exit.
 
-* Entra ID P1 or P2
-* Azure AD Connect
-* Service account permissions
+Now you will also need to enable password writeback for SSPR from the Entra portal
 
-Path:
+* Go to Password reset, then choose On-premises integration.
+* Check the option for Enable password write back for synced users.
+* (optional) If Microsoft Entra Connect provisioning agents are detected, you can additionally check the option for Write back passwords with Microsoft Entra Connect cloud sync.
+* (optional) Check the option for Allow users to unlock accounts without resetting their password to Yes
 
-* Azure AD Connect → Customize → Enable **Password Writeback**
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/526d05af-57a8-4248-b7a9-05035f8102b9" />
+
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/c1f04074-5d44-4b2c-acc6-4280362865be" />
+
+<img width="1000" height="800" alt="image" src="https://github.com/user-attachments/assets/9b7c6b80-bd99-40f8-af77-38d0c3e676a2" />
+
+### Option 2: Using Entra Cloud Sync
+
+* Go to Password reset, then choose On-premises integration.
+* Check the option for Enable password write back for synced users.
+* Check the option for Write back passwords with Microsoft Entra Connect cloud sync.
+* (optional) Check the option for Allow users to unlock accounts without resetting their password to Yes
+
+<img width="1000" height="700" alt="image" src="https://github.com/user-attachments/assets/8270b71b-38b4-42a7-9bb2-2ef4dcdd6d5f" />
+
 
 ---
 
-## Security Considerations (Very Important)
+## Security Considerations
 
 ### 1. Strong Authentication Methods
 
@@ -184,9 +205,13 @@ Monitor:
 ## Common Mistakes to Avoid
 
 ❌ Enabling SSPR without user training
+
 ❌ Allowing only 1 authentication method
+
 ❌ Forgetting password writeback
+
 ❌ Enabling for all users without pilot testing
+
 ❌ Using weak methods like security questions only
 
 ---
@@ -194,9 +219,15 @@ Monitor:
 ## Best Practices Summary
 
 ✔ Start with a pilot group
+
 ✔ Require 2 authentication methods
+
 ✔ Prefer Authenticator app
+
 ✔ Enable notifications
+
 ✔ Pair with MFA and Conditional Access
+
 ✔ Educate users with screenshots or short guides
+
 
