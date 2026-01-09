@@ -110,16 +110,14 @@ One of the biggest mistakes admins make is turning on a policy "Hot" on day one.
 
 ---
 
-## Best Practices for 2026
+## Best Practices 
 
 * **Use "Block with Override":** Instead of a hard block, allow users to provide a business justification to bypass the policy. This empowers users and reduces IT support tickets.
 * **Watch the "High Volume" Threshold:** Create two rules within one policy—one for "Low Volume" (1-9 items) that just warns the user, and one for "High Volume" (10+ items) that strictly blocks the email.
 * **Monitor Activity Explorer:** Regularly check the **DLP Activity Explorer** to identify "top offenders" or common false positives that require rule adjustments.
+* Implementing DLP is an iterative process. Start small, monitor the results, and gradually increase your enforcement.
 
----
+## Behavior
 
-### Ready to secure your data?
 
-Implementing DLP is an iterative process. Start small, monitor the results, and gradually increase your enforcement.
-
-**Would you like me to generate a PowerShell script to help you audit your existing DLP policy matches?**
+## Alerts & Monitoring 
