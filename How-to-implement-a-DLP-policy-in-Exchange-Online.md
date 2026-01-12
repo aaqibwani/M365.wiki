@@ -134,12 +134,22 @@ Now, let us check the behavior when the conditions of each of the rule matches:
 
 ### Rule 1: Block any email with Sensitive Info - for External users
 
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/43d766c2-50f3-4da9-9567-6f692b1d5f2c" />
+<img width="500" height="150" alt="Screenshot 2026-01-11 224104" src="https://github.com/user-attachments/assets/f98a1ed7-7c68-4913-b28e-bc82e14b2a01" />
+
 
 ### Rule 2: Notify user and Encrypt emails containing high number of Sensitive Info - for Internal users
+
+<img width="700" height="500" alt="Screenshot 2026-01-11 223841" src="https://github.com/user-attachments/assets/70ef9df8-734a-4740-b2ad-b06b016ae7c9" />
+<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/ad640baa-b3bb-42a7-99e5-a0c9704e06e9" />
+<img width="700" height="350" alt="image" src="https://github.com/user-attachments/assets/a42f127a-5e56-478e-802e-bb559856f82c" />
 
 
 ### Rule 3: Notify user Only containing Sensitive Info - for Internal users
 
+<img width="700" height="400" alt="Screenshot 2026-01-13 022532" src="https://github.com/user-attachments/assets/f51c1f9e-a8bd-4cf1-a0c9-45c5c2aac506" />
+<img width="700" height="350" alt="Screenshot 2026-01-13 022742" src="https://github.com/user-attachments/assets/351fded2-74a5-4067-96f8-a969cf812ad1" />
+<img width="700" height="300" alt="Screenshot 2026-01-13 022857" src="https://github.com/user-attachments/assets/d388262b-7e40-4ad2-b070-be0c1faef063" />
 
 
 ## Alerts & Monitoring 
