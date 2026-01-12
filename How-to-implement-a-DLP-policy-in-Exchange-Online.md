@@ -61,45 +61,90 @@ Additionally,
 
 ---
 
-## Step 1: Accessing the Purview Portal
+## Create a DLP policy for Exchange Online
 
-To get started, you’ll need **Compliance Administrator** or **Global Admin** permissions.
+* To get started, you’ll need **Compliance Administrator** or **Global Admin** permissions.
 
-1. Log in to the **[Microsoft Purview compliance portal](https://www.google.com/search?q=https://compliance.microsoft.com/)**.
-2. In the left-hand navigation pane, select **Data loss prevention** > **Policies**.
-3. Click **+ Create policy**.
+1. Log in to the **[Microsoft Purview compliance portal](https://purview.microsoft.com/)**.
+2. In the left-hand navigation pane, select **Solution** > **Data loss prevention** > **Policies**.
+3. Click **+ Create policy** and Select **Enterprise applications & devices**
 
----
+<img width="1000" height="600" alt="image" src="https://github.com/user-attachments/assets/68fc088b-12a5-442e-a9ea-721885594930" />
 
-## Step 2: Choose Your Template
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/5d3d7ac2-5aae-4255-8bd4-728a9f3003f1" />
 
-Microsoft provides dozens of pre-configured templates (GDPR, HIPAA, PCI-DSS) that automatically look for the right data types.
+* Microsoft provides dozens of pre-configured templates (GDPR, HIPAA, PCI-DSS) that automatically look for the right data types. You can either start with a template or use custom. 
 
-* **For Beginners:** Choose a template like **Financial** > **U.S. Financial Data**.
-* **For Advanced Users:** Choose **Custom** to build a policy from scratch.
+4. Select Custom > Custom Policy, then click Next
+5. Provide a relevant name as per your organizations naming standards and click Next. Optionally, you can add a description as well to document the use of the policy. 
+6. If you want to scope the policy to specific Admin Units, select the Admin Unit or Skip to scope for Full Directory 
+7. On the **Locations** page, you’ll see several toggles (SharePoint, OneDrive, Teams). * Turn **On** the status for **Exchange email**. You can choose to include or exclude specific distribution groups or users if you want to pilot the policy with a small group first.
 
----
+<img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/5bad91c0-9793-4c10-accf-cbde8fa72432" />
 
-## Step 3: Scoping the Policy to Exchange
+8. On the **advanced DLP rules** page, click **+Create Rule** and provide a name for the rule. A policy can contain several rules.
 
-On the **Locations** page, you’ll see several toggles (SharePoint, OneDrive, Teams).
+We will create 3 rules in this policy:
 
-* Turn **On** the status for **Exchange email**.
-* **Pro Tip:** You can choose to include or exclude specific distribution groups or users if you want to pilot the policy with a small group first.
+* To notify the user with a Policy tip and email notification when he sends an INTERNAL email containing 1 Sensitive Info Type (SIT) as defined in the rule but perform no other action.
+* To notify the user with the tip and email AND also **Encrypt** the email when he sends an INTERNAL email containing more than 1 Sensitive Info Type (SIT) as defined in the rule.
+* To notify the user with the tip and email AND also **Block** the email when he sends an EXTERNAL email containing 1 or more Sensitive Info Type (SIT) as defined in the rule.
 
----
+## Rule 1: Block any email with Sensitive Info - for External users
 
-## Step 4: Define Your Rules (The "Brain" of the Policy)
+1. Provide a name and description for the rule. Click "Add condition" and select **Content contains**. Choose **Sensitive info types** and select the data you want to protect (e.g., Credit Card Number).
+1. For each SIT select "Medium" or "High" Confidence and set the Instance count 1 to Any. 
+2. Click "Add condition" again and select **Content is shared from Microsoft 365**. Choose **with people outside my organization**
+3. Click **Add Action** > **Restrict access or encrypt the content in Microsoft 365 locations** > **Block users from receiving email, or accessing ...** > **Block everyone**
+4. Under **User notifications** check both "Email notifications" and "Policy tips" or as required. Customize the Email notifications and Policy tips if required. 
+5. Under **Incident Reports** select **High** severity level for alerts and reports and enable **Send an alert to admins when a rule match occurs.**
+6. Under additional options, you can optionally select _stop processing additional DLP rules_
+6. Set the Rule priority to 0 > Save
 
-This is where you decide exactly what to look for.
 
-1. **Conditions:** Click "Add condition" and select **Content contains**. Choose **Sensitive info types** and select the data you want to protect (e.g., Credit Card Number).
-2. **Actions:** Click "Add action." For Exchange, common actions include:
-* **Restrict access:** Block the message from being sent to external recipients.
-* **Encrypt:** Automatically apply Office 365 Message Encryption.
+## Rule 2: Notify user and Encrypt emails containing high number of Sensitive Info - for Internal users
+
+1. Provide a and description name for the rule. Click "Add condition" and select **Content contains**. Choose **Sensitive info types** and select the data you want to protect (e.g., Credit Card Number).
+1. For each SIT select "Medium" or "High" Confidence and set the Instance count 2 to Any. 
+2. Click "Add condition" again and select **Content is shared from Microsoft 365**. Choose **Only with people inside my organization**
+3. Click **Add Action** > **Restrict access or encrypt the content in Microsoft 365 locations** > **Encrypt Email messages >> Select a built in or custom template example **Encrypt**
+4. Under **User notifications** check both "Email notifications" and "Policy tips" or as required. Customize the Email notifications and Policy tips if required. 
+5. Under **Incident Reports** select Low to generate 
+6. Set the Rule priority to 1
+
+## Rule 3: Notify user Only containing Sensitive Info - for Internal users
+
+1. Provide a and description name for the rule. Click "Add condition" and select **Content contains**. Choose **Sensitive info types** and select the data you want to protect (e.g., Credit Card Number).
+1. For each SIT select "Medium" or "High" Confidence and set the Instance count 1 to 1. 
+2. Click "Add condition" again and select **Content is shared from Microsoft 365**. Choose **Only with people inside my organization**
+3. We are not performing any action on these conditions 
+4. Under **User notifications** check both "Email notifications" and "Policy tips" or as required. Customize the Email notifications and Policy tips if required. 
 
 
-3. **User Notifications:** Turn on **Policy Tips**. These are small banners that appear at the top of an Outlook email *while the user is typing*, alerting them to the sensitive content before they even hit "Send."
+Note: **Policy Tips**: These are small banners that appear at the top of an Outlook email *while the user is typing*, alerting them to the sensitive content before they even hit "Send."
+
+Below is how the rules will look like once you're done:
+
+<img width="1900" height="800" alt="image" src="https://github.com/user-attachments/assets/d0990a49-ab57-46bc-8060-e071257bcb83" />
+
+
+## Behavior
+
+Now, let us check the behavior when the conditions of each of the rule matches:
+
+### Rule 1: Block any email with Sensitive Info - for External users
+
+
+### Rule 2: Notify user and Encrypt emails containing high number of Sensitive Info - for Internal users
+
+
+### Rule 3: Notify user Only containing Sensitive Info - for Internal users
+
+
+
+## Alerts & Monitoring 
+
+
 
 ---
 
@@ -118,7 +163,3 @@ One of the biggest mistakes admins make is turning on a policy "Hot" on day one.
 * **Monitor Activity Explorer:** Regularly check the **DLP Activity Explorer** to identify "top offenders" or common false positives that require rule adjustments.
 * Implementing DLP is an iterative process. Start small, monitor the results, and gradually increase your enforcement.
 
-## Behavior
-
-
-## Alerts & Monitoring 
